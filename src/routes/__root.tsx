@@ -65,10 +65,16 @@ export const Route = createRootRoute({
 				sizes: "32x32",
 			},
 			{
+				rel: "icon",
+				href: "/favicon-muza.svg",
+				type: "image/svg+xml",
+				sizes: "any",
+			},
+			{
 				rel: "apple-touch-icon",
-				href: "/logo96.png?v=ios-1",
+				href: "/apple-touch-icon.png",
 				type: "image/png",
-				sizes: "96x96",
+				sizes: "180x180",
 			},
 			{
 				rel: "manifest",
