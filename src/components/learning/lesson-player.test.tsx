@@ -145,20 +145,127 @@ function answerCorrectly(question: Question) {
 }
 
 describe("learning lesson interaction", () => {
+	it("plays the current narration and stops it when the lesson advances", async () => {
+		const played: HTMLMediaElement[] = [];
+		vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (
+			this: HTMLMediaElement,
+		) {
+			played.push(this);
+			return Promise.resolve();
+		});
+		const pause = vi
+			.spyOn(HTMLMediaElement.prototype, "pause")
+			.mockImplementation(() => {});
+		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
+		await renderLesson("ua");
+		const copy = learningCopy.ua;
+		const mascot = () => screen.getByRole("img", { name: "Помічниця Муза" });
+
+		expect(played).toHaveLength(0);
+		fireEvent.click(screen.getByRole("button", { name: "Послухати" }));
+		expect(played[0].getAttribute("src")).toBe(
+			"/audio/tens_and_ones/ua/lesson_goal.mp3",
+		);
+		expect(mascot().querySelector('[data-state="speaking"]')).toBeNull();
+		fireEvent.playing(played[0]);
+		expect(mascot().querySelector('[data-state="speaking"]')).not.toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: copy.start }));
+		expect(pause.mock.contexts).toContain(played[0]);
+
+		fireEvent.click(screen.getByRole("button", { name: "Послухати" }));
+		expect(played[1].getAttribute("src")).toContain("example_34_explanation");
+		fireEvent.ended(played[1]);
+		expect(screen.getByRole("button", { name: "Послухати" })).toBeDefined();
+		fireEvent.click(screen.getByRole("button", { name: copy.next }));
+
+		fireEvent.click(
+			screen.getByRole("button", { name: "Послухати запитання" }),
+		);
+		expect(played[2].getAttribute("src")).toContain("split_34_question");
+		fireEvent.click(screen.getByRole("button", { name: copy.hint }));
+		fireEvent.click(screen.getByRole("button", { name: "Послухати підказку" }));
+		expect(pause.mock.contexts).toContain(played[2]);
+		expect(played[3].getAttribute("src")).toContain("split_34_hint");
+
+		answerCorrectly(
+			getMathCourse("ua").publishedLessons[0].exercises[0].question,
+		);
+		expect(pause.mock.contexts).toContain(played[3]);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Послухати пояснення" }),
+		);
+		expect(played[4].getAttribute("src")).toContain("split_34_explanation");
+		fireEvent.playing(played[4]);
+		fireEvent.click(screen.getByRole("button", { name: copy.next }));
+		expect(pause.mock.contexts).toContain(played[4]);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Послухати запитання" }),
+		);
+		expect(played[5].getAttribute("src")).toContain("tens_52_question");
+	});
+
+	it("can retry a failed clip and stop it manually", async () => {
+		const play = vi
+			.spyOn(HTMLMediaElement.prototype, "play")
+			.mockRejectedValueOnce(new Error("playback failed"))
+			.mockResolvedValue(undefined);
+		vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
+		await renderLesson();
+		fireEvent.click(screen.getByRole("button", { name: "Listen" }));
+		expect(
+			await screen.findByText("The audio couldn’t play. Try again."),
+		).toBeDefined();
+		fireEvent.click(screen.getByRole("button", { name: "Listen" }));
+		expect(
+			screen.queryByText("The audio couldn’t play. Try again."),
+		).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Stop audio" }));
+		expect(play).toHaveBeenCalledTimes(2);
+		expect(screen.getByRole("button", { name: "Listen" })).toBeDefined();
+	});
+
 	it.each([
 		"en",
 		"ua",
 		"ru",
 	] as const)("finishes the six-question lesson and offers review in %s", async (language) => {
+		const played: HTMLMediaElement[] = [];
+		vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (
+			this: HTMLMediaElement,
+		) {
+			played.push(this);
+			return Promise.resolve();
+		});
+		vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
 		await renderLesson(language);
+		const t = i18n.getFixedT(language);
 		const copy = learningCopy[language];
+		const playClip = (label: string, id: string) => {
+			fireEvent.click(screen.getByRole("button", { name: label }));
+			expect(played.at(-1)?.getAttribute("src")).toBe(
+				`/audio/tens_and_ones/${language}/${id}.mp3`,
+			);
+		};
 		begin(language);
 		const lesson = getMathCourse(language).publishedLessons[0];
+		const prefixes = [
+			"split_34",
+			"tens_52",
+			"match_parts",
+			"explain_67",
+			"ones_83",
+			"pencils_38",
+		];
 		for (const [index, exercise] of lesson.exercises.entries()) {
-			if (index === 0)
-				fireEvent.click(screen.getByRole("button", { name: copy.hint }));
+			const prefix = prefixes[index];
+			playClip(t("lessonNarration.question"), `${prefix}_question`);
+			fireEvent.click(screen.getByRole("button", { name: copy.hint }));
+			playClip(t("lessonNarration.hint"), `${prefix}_hint`);
 			answerCorrectly(exercise.question);
 			expect(screen.getByText(exercise.explanation)).toBeDefined();
+			playClip(t("lessonNarration.explanation"), `${prefix}_explanation`);
 			fireEvent.click(
 				screen.getByRole("button", {
 					name: index === 5 ? copy.finish : copy.next,
@@ -169,7 +276,8 @@ describe("learning lesson interaction", () => {
 			await screen.findByRole("heading", { name: copy.summary }),
 		).toBeDefined();
 		expect(screen.getByText("6 / 6")).toBeDefined();
-		expect(screen.getByText("5 / 6")).toBeDefined();
+		expect(screen.getByText("0 / 6")).toBeDefined();
+		playClip(t("lessonNarration.listen"), "lesson_final");
 		const progress = parseLearningProgress(
 			window.localStorage.getItem(LEARNING_STORAGE_KEY) ?? "",
 		);
@@ -179,6 +287,7 @@ describe("learning lesson interaction", () => {
 		expect(progress?.attempts).toHaveLength(6);
 		fireEvent.click(screen.getByRole("button", { name: copy.review }));
 		expect(await screen.findByRole("radio", { name: "40 + 7" })).toBeDefined();
+		expect(screen.getByLabelText(t("home.mascotAria"))).toBeDefined();
 	});
 
 	it("restores checked feedback and the following question without another reward", async () => {

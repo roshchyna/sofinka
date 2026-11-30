@@ -2,7 +2,7 @@ export const resources = {
 	en: {
 		translation: {
 			nav: {
-				learn: "Learn",
+				learn: "Learn (Demo 8 age)",
 				quiz: "Quiz",
 				constructor: "Constructor",
 				menu: "Menu",
@@ -27,6 +27,15 @@ export const resources = {
 				saveChanges: "Save changes",
 				check: "Check",
 				tryAgain: "Try again",
+			},
+			lessonNarration: {
+				listen: "Listen",
+				question: "Listen to the question",
+				hint: "Listen to the hint",
+				feedback: "Listen to Muza’s feedback",
+				explanation: "Listen to the explanation",
+				stop: "Stop audio",
+				error: "The audio couldn’t play. Try again.",
 			},
 			home: {
 				questionEyebrow: "Question {{number}}",
@@ -198,7 +207,7 @@ export const resources = {
 	ua: {
 		translation: {
 			nav: {
-				learn: "Навчання",
+				learn: "Навчання (Демо 8 рокiв)",
 				quiz: "Тести",
 				constructor: "Конструктор",
 				menu: "Меню",
@@ -223,6 +232,15 @@ export const resources = {
 				saveChanges: "Зберегти зміни",
 				check: "Перевірити",
 				tryAgain: "Спробувати ще раз",
+			},
+			lessonNarration: {
+				listen: "Послухати",
+				question: "Послухати запитання",
+				hint: "Послухати підказку",
+				feedback: "Послухати відгук Музи",
+				explanation: "Послухати пояснення",
+				stop: "Зупинити озвучення",
+				error: "Не вдалося відтворити аудіо. Спробуй ще раз.",
 			},
 			home: {
 				questionEyebrow: "Запитання {{number}}",
@@ -393,7 +411,7 @@ export const resources = {
 	ru: {
 		translation: {
 			nav: {
-				learn: "Учиться",
+				learn: "Учиться (Демо 8 лет)",
 				quiz: "Тесты",
 				constructor: "Конструктор",
 				menu: "Меню",
@@ -418,6 +436,15 @@ export const resources = {
 				saveChanges: "Сохранить изменения",
 				check: "Проверить",
 				tryAgain: "Попробовать ещё раз",
+			},
+			lessonNarration: {
+				listen: "Послушать",
+				question: "Послушать вопрос",
+				hint: "Послушать подсказку",
+				feedback: "Послушать ответ Музы",
+				explanation: "Послушать объяснение",
+				stop: "Остановить озвучку",
+				error: "Не удалось воспроизвести аудио. Попробуй ещё раз.",
 			},
 			home: {
 				questionEyebrow: "Вопрос {{number}}",
