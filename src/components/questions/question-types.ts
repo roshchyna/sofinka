@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export interface QuestionBase {
 	id: number;
 	type: string;
@@ -123,6 +125,7 @@ export interface QuestionCardProps<T extends Question = Question> {
 	question: T;
 	onAnswer?: (result: QuestionAnswerResult) => void;
 	allowRetry?: boolean;
+	lessonLayout?: { narration?: ReactNode; help?: ReactNode };
 }
 
 export function getTrueFalseAnswer(question: TrueFalseQuestion) {

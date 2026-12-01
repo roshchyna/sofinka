@@ -245,7 +245,14 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 		<MuzaAssistantProvider>
 			<FluidCursor enabled={isFluidEffectEnabled && !isLearningLesson} />
 			<div className="relative isolate flex min-h-screen flex-col bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-300">
-				<ApplicationBackground />
+				{isLearningLesson ? (
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-0 -z-10 bg-gray-200 dark:bg-zinc-950"
+					/>
+				) : (
+					<ApplicationBackground />
+				)}
 				<header className="shrink-0 border-zinc-200 border-b bg-pink-50 dark:border-zinc-800 dark:bg-zinc-900">
 					<div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-2">
 						<Link

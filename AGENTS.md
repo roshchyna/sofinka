@@ -80,6 +80,7 @@ pnpm test:coverage            # Coverage; HTML report at coverage/index.html
 - `Question` is a discriminated union in `question-types.ts`. Do not bypass it with `any` or duplicate models.
 - When adding a question type, update the renderer, editor/draft, prompt, normalizer, and relevant tests together.
 - Route answer submission and rewards through `answer-state.ts`; preserve duplicate-submission protection.
+- Correct-answer rewards use a temporary SVG confetti animation in `src/lib/reward-success.ts`. Respect reduced motion and preserve the success toast.
 - App language codes are `en`, `ua`, and `ru`; the fallback is `en`. Do not rename `ua` in routes or storage.
 - Add UI copy in all three languages through `src/i18n/resources.ts`; keep lesson copy in the existing course copy modules.
 - Reuse `Language`, `toLanguage`, and `getLanguageName` from `src/i18n/languages.ts`; do not duplicate language mappings.
@@ -103,6 +104,8 @@ pnpm test:coverage            # Coverage; HTML report at coverage/index.html
   Inline styles for computed values, such as background image URLs, are already used and are acceptable.
 - Check light and dark themes; the `dark` variant is defined in `src/styles.css`.
 - Backgrounds are selected randomly before paint. Reuse the shared layer; do not add route-specific background images or persist background selection.
+- Lesson pages use a solid background set in `src/common/application-shell.tsx`.
+- Keep lesson narration compact on exercise steps, with a larger Muza on the introduction and summary.
 - Preserve label/htmlFor associations, fieldset/legend grouping, keyboard interaction, and ARIA states in interactive components.
 - Button defaults to `type="button"`; specify `type="submit"` for form submission.
 

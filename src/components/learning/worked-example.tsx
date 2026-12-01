@@ -1,21 +1,33 @@
+import type { ReactNode } from "react";
 import { learningCopy } from "@/data/courses/learning-copy";
 import type { Language } from "@/i18n/languages";
 import type { LearningLesson } from "@/lib/learning/types";
-import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
+import {
+	Card,
+	CardContent,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/ui/card";
 
 export function WorkedExample({
 	lesson,
 	language,
+	narration,
+	action,
 }: {
 	lesson: LearningLesson;
 	language: Language;
+	narration?: ReactNode;
+	action?: ReactNode;
 }) {
 	const copy = learningCopy[language];
 	const { tens, ones, explanation } = lesson.example;
 	return (
-		<Card className="overflow-hidden border-pink-200 dark:border-pink-900/60">
+		<Card className="overflow-hidden rounded-2xl border-pink-200 dark:border-pink-900/60">
 			<CardHeader>
-				<CardTitle>{copy.example}</CardTitle>
+				<CardTitle className="leading-tight">{copy.example}</CardTitle>
+				{narration}
 			</CardHeader>
 			<CardContent className="grid gap-6">
 				<div
@@ -23,7 +35,10 @@ export function WorkedExample({
 					aria-label={copy.exampleDiagram}
 					className="flex flex-wrap gap-8 rounded-xl bg-pink-50 p-5 dark:bg-pink-950/30"
 				>
-					<div className="grid content-start gap-3" aria-hidden="true">
+					<div
+						className="grid w-full max-w-36 content-start gap-3"
+						aria-hidden="true"
+					>
 						<p className="font-medium text-sm">{copy.tens}</p>
 						{Array.from({ length: tens }, (_, n) => n + 1).map((ten) => (
 							<div
@@ -33,7 +48,7 @@ export function WorkedExample({
 								{Array.from({ length: 10 }, (_, n) => n + 1).map((unit) => (
 									<span
 										key={unit}
-										className="h-5 w-3.5 border-pink-800 border-r bg-pink-400 last:border-r-0 dark:bg-pink-700"
+										className="h-5 border-pink-800 border-r bg-pink-400 last:border-r-0 dark:bg-pink-700"
 									/>
 								))}
 							</div>
@@ -60,6 +75,9 @@ export function WorkedExample({
 				</p>
 				<p className="leading-relaxed">{explanation}</p>
 			</CardContent>
+			{action && (
+				<CardFooter className="flex-col items-stretch">{action}</CardFooter>
+			)}
 		</Card>
 	);
 }

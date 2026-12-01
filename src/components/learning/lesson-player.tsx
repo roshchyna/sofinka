@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Lightbulb } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { LearningStorageNotice } from "@/components/learning/learning-status";
 import {
 	getExerciseNarrationPrefix,
@@ -28,7 +28,7 @@ import type {
 } from "@/lib/learning/types";
 import { useLearningProgress } from "@/lib/learning/use-learning-session";
 import { Button } from "@/ui/button";
-import { Card, CardContent, CardHeader } from "@/ui/card";
+import { Card, CardContent, CardFooter, CardHeader } from "@/ui/card";
 import { Loader } from "../../ui/loader";
 
 function answerLabel(exercise: LearningExercise, attempt: LearningAttempt) {
@@ -65,7 +65,8 @@ function ExerciseStep({
 	language,
 	attempt,
 	hinted,
-	questionNarration,
+	narration,
+	nextAction,
 	onHint,
 	onAnswer,
 }: {
@@ -74,15 +75,15 @@ function ExerciseStep({
 	language: Language;
 	attempt: LearningAttempt | undefined;
 	hinted: boolean;
-	questionNarration: ReactNode;
+	narration: ReactNode;
+	nextAction: ReactNode;
 	onHint: () => void;
 	onAnswer: (result: QuestionAnswerResult) => void;
 }) {
 	const copy = learningCopy[language];
-	const [showExample, setShowExample] = useState(false);
 	if (attempt)
 		return (
-			<Card>
+			<Card className="rounded-2xl">
 				<CardHeader>
 					<h2 className="font-semibold text-2xl">
 						{attempt.isCorrect ? copy.correct : copy.incorrect}
@@ -95,66 +96,58 @@ function ExerciseStep({
 					</p>
 					<h3 className="font-semibold">{copy.explanation}</h3>
 					<p className="leading-relaxed">{exercise.explanation}</p>
+					{narration}
 					{attempt.hintUsed && (
 						<p className="text-sm text-zinc-500 dark:text-zinc-400">
 							{copy.hintTitle}
 						</p>
 					)}
 				</CardContent>
+				<CardFooter className="flex-col items-stretch">{nextAction}</CardFooter>
 			</Card>
 		);
 	return (
-		<div className="grid gap-4">
-			<div className="relative grid gap-4">
-				{questionNarration}
-				<QuestionRenderer
-					question={exercise.question}
-					allowRetry={false}
-					onAnswer={onAnswer}
-				/>
-			</div>
-			<div className="grid gap-3">
-				<Button
-					variant="outline"
-					className="h-auto min-h-11 whitespace-normal"
-					onClick={onHint}
-					aria-expanded={hinted}
-					aria-controls="learning-hint"
-					disabled={hinted}
-				>
-					<Lightbulb aria-hidden="true" />
-					{copy.hint}
-				</Button>
-				{hinted && (
-					<output
-						id="learning-hint"
-						className="rounded-lg bg-amber-50 p-4 leading-relaxed text-amber-950 dark:bg-amber-950/40 dark:text-amber-100"
-					>
-						{exercise.hint}
-					</output>
-				)}
-				<Button
-					variant="ghost"
-					className="h-auto min-h-11 whitespace-normal"
-					aria-expanded={showExample}
-					aria-controls="learning-example-help"
-					onClick={() => {
-						if (!showExample) onHint();
-						setShowExample((shown) => !shown);
-					}}
-				>
-					{showExample ? copy.hideExample : copy.viewExample}
-				</Button>
-				{showExample && (
-					<div id="learning-example-help" className="grid gap-3">
-						<p className="text-sm text-zinc-500 dark:text-zinc-400">
-							{copy.exampleHelp}
-						</p>
-						<WorkedExample lesson={lesson} language={language} />
+		<QuestionRenderer
+			question={exercise.question}
+			allowRetry={false}
+			onAnswer={onAnswer}
+			lessonLayout={{
+				narration,
+				help: (
+					<div className="grid gap-2">
+						<Button
+							variant="outline"
+							className="h-auto min-h-11 justify-self-start whitespace-normal"
+							onClick={onHint}
+							aria-expanded={hinted}
+							aria-controls="learning-hint"
+							disabled={hinted}
+						>
+							<Lightbulb aria-hidden="true" />
+							{copy.hint}
+						</Button>
+						<div id="learning-hint" hidden={!hinted}>
+							{hinted && (
+								<div className="grid gap-2">
+									<output className="rounded-lg bg-amber-50 p-4 leading-relaxed text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">
+										{exercise.hint}
+									</output>
+									<details>
+										<summary className="min-h-11 cursor-pointer py-2 font-medium underline-offset-4 hover:underline">
+											{copy.viewExample}
+										</summary>
+										<p className="mb-3 text-sm text-zinc-500 dark:text-zinc-400">
+											{copy.exampleHelp}
+										</p>
+										<WorkedExample lesson={lesson} language={language} />
+									</details>
+								</div>
+							)}
+						</div>
 					</div>
-				)}
-			</div>
-		</div>
+				),
+			}}
+		/>
 	);
 }
 
@@ -210,7 +203,6 @@ export function LearningLessonPlayer({
 	const exercise = session
 		? getLearningExercise(lesson, session.currentStepId)
 		: undefined;
-	const isAnswering = exercise !== undefined && !attempt;
 	const hinted =
 		exercise !== undefined &&
 		(session?.hintedExerciseIds.includes(exercise.id) ?? false);
@@ -246,7 +238,18 @@ export function LearningLessonPlayer({
 			key={`${language}:${status ?? ""}:${currentStepId ?? "intro"}:${attemptId ?? ""}`}
 			language={language}
 			clips={clips}
+			featured={!session || status === "completed"}
 		/>
+	);
+	const nextAction = session && (
+		<Button
+			className="sm:min-w-44 sm:self-end"
+			size="2xl"
+			onClick={() => dispatch({ type: "next", key, now: Date.now() })}
+		>
+			{stepIndex === session.stepIds.length - 1 ? copy.finish : copy.next}
+			<ArrowRight aria-hidden="true" />
+		</Button>
 	);
 	return (
 		<section
@@ -267,40 +270,40 @@ export function LearningLessonPlayer({
 						<Loader />
 					</div>
 				) : !session ? (
-					<div className="relative grid gap-5">
-						{narration}
-						<Card>
-							<CardHeader className="gap-4">
-								<p className="text-pink-700 text-sm dark:text-pink-300">
-									{copy.eyebrow}
-								</p>
-								<h1 className="font-semibold text-3xl">{lesson.title}</h1>
-								<h2 className="font-semibold">{copy.goal}</h2>
-								<p className="leading-relaxed">{lesson.goal}</p>
-							</CardHeader>
-							<CardContent className="grid gap-5">
-								<p className="leading-relaxed text-zinc-600 dark:text-zinc-400">
-									{mode === "review" ? copy.reviewDetails : copy.lessonDetails}
-								</p>
-								<Button className="w-full" size="xl" onClick={() => start()}>
-									{mode === "review" ? copy.newReview : copy.start}
-									<ArrowRight aria-hidden="true" />
-								</Button>
-							</CardContent>
-						</Card>
-					</div>
+					<Card className="rounded-2xl">
+						<CardHeader className="gap-4">
+							<p className="text-pink-700 text-sm dark:text-pink-300">
+								{copy.eyebrow}
+							</p>
+							<h1 className="font-semibold text-3xl">{lesson.title}</h1>
+							{narration}
+							<h2 className="font-semibold">{copy.goal}</h2>
+							<p className="leading-relaxed">{lesson.goal}</p>
+						</CardHeader>
+						<CardContent className="grid gap-5">
+							<p className="leading-relaxed text-zinc-600 dark:text-zinc-400">
+								{mode === "review" ? copy.reviewDetails : copy.lessonDetails}
+							</p>
+							<Button
+								className="sm:min-w-44 sm:justify-self-end"
+								size="2xl"
+								onClick={() => start()}
+							>
+								{mode === "review" ? copy.newReview : copy.start}
+								<ArrowRight aria-hidden="true" />
+							</Button>
+						</CardContent>
+					</Card>
 				) : session.status === "completed" ? (
-					<div className="relative grid gap-5">
-						{narration}
-						<LessonSummary
-							language={language}
-							session={session}
-							attempts={progress.attempts.filter(
-								(item) => item.sessionId === session.id,
-							)}
-							onReview={() => start("review")}
-						/>
-					</div>
+					<LessonSummary
+						language={language}
+						session={session}
+						attempts={progress.attempts.filter(
+							(item) => item.sessionId === session.id,
+						)}
+						narration={narration}
+						onReview={() => start("review")}
+					/>
 				) : (
 					<div className="grid gap-5">
 						<header className="grid gap-3">
@@ -316,40 +319,29 @@ export function LearningLessonPlayer({
 								value={stepIndex + (attempt ? 1 : 0)}
 							/>
 						</header>
-						<div className="relative grid gap-5">
-							{!isAnswering && narration}
-							{exercise ? (
-								<ExerciseStep
-									key={exercise.id}
-									exercise={exercise}
-									lesson={lesson}
-									language={language}
-									attempt={attempt}
-									hinted={hinted}
-									questionNarration={isAnswering ? narration : undefined}
-									onHint={() => dispatch({ type: "hint", key })}
-									onAnswer={(result) =>
-										dispatch({ type: "answer", key, result, now: Date.now() })
-									}
-								/>
-							) : (
-								<WorkedExample lesson={lesson} language={language} />
-							)}
-							{(!exercise || attempt) && (
-								<Button
-									className="w-full"
-									size="xl"
-									onClick={() =>
-										dispatch({ type: "next", key, now: Date.now() })
-									}
-								>
-									{stepIndex === session.stepIds.length - 1
-										? copy.finish
-										: copy.next}
-									<ArrowRight aria-hidden="true" />
-								</Button>
-							)}
-						</div>
+						{exercise ? (
+							<ExerciseStep
+								key={exercise.id}
+								exercise={exercise}
+								lesson={lesson}
+								language={language}
+								attempt={attempt}
+								hinted={hinted}
+								narration={narration}
+								nextAction={nextAction}
+								onHint={() => dispatch({ type: "hint", key })}
+								onAnswer={(result) =>
+									dispatch({ type: "answer", key, result, now: Date.now() })
+								}
+							/>
+						) : (
+							<WorkedExample
+								lesson={lesson}
+								language={language}
+								narration={narration}
+								action={nextAction}
+							/>
+						)}
 					</div>
 				)}
 			</div>

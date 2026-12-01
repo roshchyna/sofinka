@@ -15,6 +15,7 @@ export function OrderingQuestionCard({
 	question,
 	onAnswer,
 	allowRetry,
+	lessonLayout,
 }: QuestionCardProps<OrderingQuestion>) {
 	const { t } = useTranslation();
 	const initialItems = useMemo(
@@ -64,6 +65,7 @@ export function OrderingQuestionCard({
 	return (
 		<QuestionCardShell
 			allowRetry={allowRetry}
+			lessonLayout={lessonLayout}
 			canSubmit={true}
 			footerText={
 				isSubmitted

@@ -12,6 +12,7 @@ export function MultipleChoiceQuestionCard({
 	question,
 	onAnswer,
 	allowRetry,
+	lessonLayout,
 }: QuestionCardProps<MultipleChoiceQuestion>) {
 	const { t } = useTranslation();
 	const theme = questionThemes[question.type];
@@ -23,6 +24,7 @@ export function MultipleChoiceQuestionCard({
 	return (
 		<QuestionCardShell
 			allowRetry={allowRetry}
+			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
 			footerText={
 				answer.isSubmitted
@@ -41,6 +43,7 @@ export function MultipleChoiceQuestionCard({
 				<legend className="sr-only">{question.title}</legend>
 				{question.options.map((option) => (
 					<AnswerOptionButton
+						className={lessonLayout && "min-h-14"}
 						isCorrect={option.isCorrect}
 						isSelected={answer.isSelected(option.id)}
 						isSubmitted={answer.isSubmitted}

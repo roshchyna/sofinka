@@ -20,6 +20,7 @@ export function TextInputQuestionCard({
 	question,
 	onAnswer,
 	allowRetry,
+	lessonLayout,
 }: QuestionCardProps<TextInputQuestion>) {
 	const { t } = useTranslation();
 	const [answer, setAnswer] = useState("");
@@ -47,6 +48,7 @@ export function TextInputQuestionCard({
 	return (
 		<QuestionCardShell
 			allowRetry={allowRetry}
+			lessonLayout={lessonLayout}
 			canSubmit={Boolean(normalizedAnswer)}
 			footerText={
 				isSubmitted
@@ -62,12 +64,13 @@ export function TextInputQuestionCard({
 			theme={theme}
 		>
 			<div className="grid gap-3">
-				<div className="relative">
+				<div className={cn("relative", lessonLayout && "sm:max-w-56")}>
 					<Input
 						aria-label={question.title}
 						inputMode={question.inputMode}
 						className={cn(
 							"pr-10",
+							lessonLayout && "h-14 text-lg",
 							isSubmitted &&
 								isCorrect &&
 								"border-emerald-600 bg-emerald-50 text-emerald-950 dark:border-emerald-400 dark:bg-emerald-950 dark:text-emerald-50",

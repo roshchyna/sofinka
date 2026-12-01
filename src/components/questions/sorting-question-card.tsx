@@ -15,6 +15,7 @@ export function SortingQuestionCard({
 	question,
 	onAnswer,
 	allowRetry,
+	lessonLayout,
 }: QuestionCardProps<SortingQuestion>) {
 	const { t } = useTranslation();
 	const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
@@ -76,6 +77,7 @@ export function SortingQuestionCard({
 	return (
 		<QuestionCardShell
 			allowRetry={allowRetry}
+			lessonLayout={lessonLayout}
 			canSubmit={isComplete}
 			footerText={
 				isSubmitted

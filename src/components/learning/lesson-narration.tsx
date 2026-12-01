@@ -47,9 +47,11 @@ type Playback = {
 export function LessonNarration({
 	language,
 	clips,
+	featured = false,
 }: {
 	language: Language;
 	clips: readonly NarrationClip[];
+	featured?: boolean;
 }) {
 	const { t } = useTranslation(undefined, { lng: language });
 	const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -101,24 +103,22 @@ export function LessonNarration({
 
 	return (
 		<aside
-			className={cn(
-				"flex items-center gap-3 xl:absolute xl:top-0 xl:right-full xl:mr-6 xl:w-56 xl:flex-col",
-			)}
+			className={cn("flex min-w-0 items-center gap-2", featured && "gap-4")}
 		>
 			<MuzaMascot
 				state={playback?.status === "playing" ? "speaking" : "idle"}
 				label={t("home.mascotAria")}
-				className="size-16 xl:size-48"
+				className={cn("shrink-0", featured ? "size-24 sm:size-36" : "size-9")}
 			/>
-			<div className="grid min-w-0 gap-2 xl:w-full">
-				<div className="flex flex-wrap gap-2 xl:flex-col">
+			<div className="grid min-w-0 gap-2">
+				<div className="flex flex-wrap gap-2">
 					{clips.map(({ id, label }) => {
 						const active = playback?.id === id && playback.status !== "error";
 						return (
 							<Button
 								key={id}
 								variant="outline"
-								className="h-auto min-h-11 text-left whitespace-normal xl:justify-start"
+								className="h-auto min-h-11 justify-start px-3 py-2 text-left whitespace-normal"
 								onClick={() => toggleClip(id)}
 							>
 								{active ? (

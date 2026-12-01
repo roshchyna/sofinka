@@ -12,6 +12,7 @@ export function TrueFalseQuestionCard({
 	question,
 	onAnswer,
 	allowRetry,
+	lessonLayout,
 }: QuestionCardProps<TrueFalseQuestion>) {
 	const { t } = useTranslation();
 	const answerOptions = question.options?.length
@@ -41,6 +42,7 @@ export function TrueFalseQuestionCard({
 	return (
 		<QuestionCardShell
 			allowRetry={allowRetry}
+			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
 			footerText={
 				answer.isSubmitted

@@ -314,7 +314,21 @@ describe("learning lesson interaction", () => {
 	it("preserves the current exercise and help when the route language changes", async () => {
 		const router = await renderLesson();
 		begin();
-		fireEvent.click(screen.getByRole("button", { name: learningCopy.en.hint }));
+		const firstQuestion = getMathCourse("en").publishedLessons[0].exercises[0];
+		const card = within(
+			screen.getByRole("group", { name: firstQuestion.question.title }),
+		);
+		expect(
+			card.getByRole("button", { name: "Listen to the question" }),
+		).toBeDefined();
+		expect(card.queryByText(learningCopy.en.viewExample)).toBeNull();
+		fireEvent.click(card.getByRole("button", { name: learningCopy.en.hint }));
+		const example = card.getByText(learningCopy.en.viewExample);
+		fireEvent.click(example);
+		expect(example.closest("details")?.open).toBe(true);
+		expect(
+			card.getByRole("img", { name: learningCopy.en.exampleDiagram }),
+		).toBeDefined();
 		await act(async () => {
 			await i18n.changeLanguage("ru");
 			await router.navigate({
