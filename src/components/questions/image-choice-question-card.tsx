@@ -15,6 +15,7 @@ export function ImageChoiceQuestionCard({
 	question,
 	onAnswer,
 	allowRetry,
+	lessonLayout,
 }: QuestionCardProps<ImageChoiceQuestion>) {
 	const { t } = useTranslation();
 	const theme = questionThemes[question.type];
@@ -26,6 +27,7 @@ export function ImageChoiceQuestionCard({
 	return (
 		<QuestionCardShell
 			allowRetry={allowRetry}
+			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
 			footerText={
 				answer.isSubmitted

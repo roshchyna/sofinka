@@ -13,6 +13,7 @@ export function OddOneOutQuestionCard({
 	question,
 	onAnswer,
 	allowRetry,
+	lessonLayout,
 }: QuestionCardProps<OddOneOutQuestion>) {
 	const { t } = useTranslation();
 	const options = question.options.map((option) => ({
@@ -28,6 +29,7 @@ export function OddOneOutQuestionCard({
 	return (
 		<QuestionCardShell
 			allowRetry={allowRetry}
+			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
 			footerText={
 				answer.isSubmitted

@@ -12,6 +12,7 @@ export function SingleChoiceQuestionCard({
 	question,
 	onAnswer,
 	allowRetry,
+	lessonLayout,
 }: QuestionCardProps<SingleChoiceQuestion>) {
 	const { t } = useTranslation();
 	const theme = questionThemes[question.type];
@@ -23,6 +24,7 @@ export function SingleChoiceQuestionCard({
 	return (
 		<QuestionCardShell
 			allowRetry={allowRetry}
+			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
 			footerText={
 				answer.isSubmitted
@@ -44,6 +46,7 @@ export function SingleChoiceQuestionCard({
 			>
 				{question.options.map((option) => (
 					<AnswerOptionButton
+						className={lessonLayout && "min-h-14"}
 						isCorrect={option.isCorrect}
 						isSelected={answer.isSelected(option.id)}
 						isSubmitted={answer.isSubmitted}

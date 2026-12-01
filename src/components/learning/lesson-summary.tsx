@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Trophy } from "lucide-react";
+import type { ReactNode } from "react";
 import { learningCopy } from "@/data/courses/learning-copy";
 import { MATH_COURSE_ID } from "@/data/courses/math-to-100";
 import type { Language } from "@/i18n/languages";
@@ -11,16 +12,18 @@ export function LessonSummary({
 	language,
 	session,
 	attempts,
+	narration,
 	onReview,
 }: {
 	language: Language;
 	session: LearningSession;
 	attempts: LearningAttempt[];
+	narration?: ReactNode;
 	onReview: () => void;
 }) {
 	const copy = learningCopy[language];
 	return (
-		<Card>
+		<Card className="rounded-2xl">
 			<CardHeader className="gap-4">
 				<Trophy
 					aria-hidden="true"
@@ -30,6 +33,7 @@ export function LessonSummary({
 					{session.mode === "review" ? copy.reviewSummary : copy.summary}
 				</h1>
 				<p className="leading-relaxed">{copy.summaryText}</p>
+				{narration}
 			</CardHeader>
 			<CardContent className="grid gap-5">
 				<dl className="grid gap-4 rounded-xl bg-pink-50 p-5 sm:grid-cols-2 dark:bg-pink-950/30">
@@ -56,7 +60,7 @@ export function LessonSummary({
 					{copy.supportNote}
 				</p>
 				<div className="flex flex-col gap-3 sm:flex-row">
-					<Button asChild>
+					<Button asChild size="2xl">
 						<Link
 							to="/$language/learn/$courseId"
 							params={{ language, courseId: MATH_COURSE_ID }}
@@ -64,7 +68,7 @@ export function LessonSummary({
 							{copy.back}
 						</Link>
 					</Button>
-					<Button variant="outline" onClick={onReview}>
+					<Button variant="outline" size="xl" onClick={onReview}>
 						{session.mode === "review" ? copy.newReview : copy.review}
 					</Button>
 				</div>

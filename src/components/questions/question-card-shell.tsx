@@ -1,7 +1,10 @@
 import { type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
 import type { QuestionTheme } from "@/components/questions/question-theme";
-import type { QuestionBase } from "@/components/questions/question-types";
+import type {
+	QuestionBase,
+	QuestionCardProps,
+} from "@/components/questions/question-types";
 import { Button } from "@/ui/button";
 import {
 	Card,
@@ -19,6 +22,7 @@ interface QuestionCardShellProps {
 	children: ReactNode;
 	footerText: string;
 	isSubmitted: boolean;
+	lessonLayout?: QuestionCardProps["lessonLayout"];
 	onReset: () => void;
 	onSubmit: () => void;
 	question: QuestionBase;
@@ -31,6 +35,7 @@ export function QuestionCardShell({
 	children,
 	footerText,
 	isSubmitted,
+	lessonLayout,
 	onReset,
 	onSubmit,
 	question,
@@ -48,16 +53,23 @@ export function QuestionCardShell({
 		<Card
 			aria-describedby={describedBy}
 			aria-labelledby={titleId}
-			className={cn("w-full max-w-2xl overflow-hidden", theme.card)}
+			className={cn(
+				"w-full max-w-2xl overflow-hidden",
+				theme.card,
+				lessonLayout && "rounded-2xl",
+			)}
 			role="group"
 		>
-			<CardHeader className={theme.header}>
+			<CardHeader className={lessonLayout ? "gap-3" : theme.header}>
 				{question.eyebrow && (
 					<p className={cn("font-medium text-sm", theme.eyebrow)}>
 						{question.eyebrow}
 					</p>
 				)}
-				<CardTitle id={titleId}>{question.title}</CardTitle>
+				<CardTitle id={titleId} className={lessonLayout && "leading-tight"}>
+					{question.title}
+				</CardTitle>
+				{lessonLayout?.narration}
 				{question.description && (
 					<CardDescription id={descriptionId}>
 						{question.description}
@@ -67,7 +79,13 @@ export function QuestionCardShell({
 
 			<CardContent>{children}</CardContent>
 
-			<CardFooter className="flex-col items-stretch sm:flex-row sm:items-center sm:justify-between">
+			<CardFooter
+				className={
+					lessonLayout
+						? "flex-col items-stretch gap-4"
+						: "flex-col items-stretch sm:flex-row sm:items-center sm:justify-between"
+				}
+			>
 				<output
 					aria-atomic="true"
 					aria-live="polite"
@@ -76,6 +94,7 @@ export function QuestionCardShell({
 				>
 					{footerText}
 				</output>
+				{lessonLayout?.help}
 				{isSubmitted ? (
 					allowRetry && (
 						<Button
@@ -89,8 +108,10 @@ export function QuestionCardShell({
 				) : (
 					<Button
 						aria-describedby={feedbackId}
+						className={lessonLayout && "sm:min-w-44 sm:self-end"}
 						disabled={!canSubmit}
 						onClick={onSubmit}
+						size={lessonLayout ? "2xl" : undefined}
 					>
 						{t("common.check")}
 					</Button>
