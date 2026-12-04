@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import { AnswerOptionButton } from "@/components/questions/answer-option-button";
 import { useSingleAnswer } from "@/components/questions/answer-state";
 import { QuestionCardShell } from "@/components/questions/question-card-shell";
@@ -14,7 +13,6 @@ export function SingleChoiceQuestionCard({
 	allowRetry,
 	lessonLayout,
 }: QuestionCardProps<SingleChoiceQuestion>) {
-	const { t } = useTranslation();
 	const theme = questionThemes[question.type];
 	const answer = useSingleAnswer(question.options, {
 		questionId: question.id,
@@ -26,13 +24,6 @@ export function SingleChoiceQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
-			footerText={
-				answer.isSubmitted
-					? answer.isCorrect
-						? t("questionCard.singleChoiceCorrect")
-						: t("questionCard.singleChoiceWrong")
-					: t("questionCard.singleChoiceIdle")
-			}
 			isSubmitted={answer.isSubmitted}
 			onReset={answer.resetAnswer}
 			onSubmit={answer.submitAnswer}

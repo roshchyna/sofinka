@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import { AnswerOptionButton } from "@/components/questions/answer-option-button";
 import { useSingleAnswer } from "@/components/questions/answer-state";
 import { QuestionCardShell } from "@/components/questions/question-card-shell";
@@ -15,7 +14,6 @@ export function OddOneOutQuestionCard({
 	allowRetry,
 	lessonLayout,
 }: QuestionCardProps<OddOneOutQuestion>) {
-	const { t } = useTranslation();
 	const options = question.options.map((option) => ({
 		...option,
 		isCorrect: getOptionIsCorrect(option),
@@ -31,13 +29,6 @@ export function OddOneOutQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
-			footerText={
-				answer.isSubmitted
-					? answer.isCorrect
-						? t("questionCard.oddCorrect")
-						: t("questionCard.oddWrong")
-					: t("questionCard.oddIdle")
-			}
 			isSubmitted={answer.isSubmitted}
 			onReset={answer.resetAnswer}
 			onSubmit={answer.submitAnswer}

@@ -71,15 +71,6 @@ export function MatchingQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={isComplete}
-			footerText={
-				isSubmitted
-					? isCorrect
-						? t("questionCard.matchingCorrect")
-						: t("questionCard.matchingWrong")
-					: selectedLeftId
-						? t("questionCard.matchingPickRight")
-						: t("questionCard.matchingIdle")
-			}
 			isSubmitted={isSubmitted}
 			onReset={resetQuestion}
 			onSubmit={submitAnswer}

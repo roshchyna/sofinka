@@ -20,7 +20,6 @@ interface QuestionCardShellProps {
 	allowRetry?: boolean;
 	canSubmit: boolean;
 	children: ReactNode;
-	footerText: string;
 	isSubmitted: boolean;
 	lessonLayout?: QuestionCardProps["lessonLayout"];
 	onReset: () => void;
@@ -33,7 +32,6 @@ export function QuestionCardShell({
 	allowRetry = true,
 	canSubmit,
 	children,
-	footerText,
 	isSubmitted,
 	lessonLayout,
 	onReset,
@@ -44,14 +42,10 @@ export function QuestionCardShell({
 	const { t } = useTranslation();
 	const titleId = useId();
 	const descriptionId = useId();
-	const feedbackId = useId();
-	const describedBy = [question.description ? descriptionId : null, feedbackId]
-		.filter(Boolean)
-		.join(" ");
 
 	return (
 		<Card
-			aria-describedby={describedBy}
+			aria-describedby={question.description ? descriptionId : undefined}
 			aria-labelledby={titleId}
 			className={cn(
 				"w-full max-w-2xl overflow-hidden",
@@ -60,7 +54,7 @@ export function QuestionCardShell({
 			)}
 			role="group"
 		>
-			<CardHeader className={lessonLayout ? "gap-3" : theme.header}>
+			<CardHeader className={lessonLayout ? "gap-3 pb-2" : theme.header}>
 				{question.eyebrow && (
 					<p className={cn("font-medium text-sm", theme.eyebrow)}>
 						{question.eyebrow}
@@ -82,32 +76,19 @@ export function QuestionCardShell({
 			<CardFooter
 				className={
 					lessonLayout
-						? "flex-col items-stretch gap-4"
+						? "flex-col items-stretch gap-0"
 						: "flex-col items-stretch sm:flex-row sm:items-center sm:justify-between"
 				}
 			>
-				<output
-					aria-atomic="true"
-					aria-live="polite"
-					className="min-h-5 text-sm text-zinc-700 dark:text-zinc-200"
-					id={feedbackId}
-				>
-					{footerText}
-				</output>
 				{lessonLayout?.help}
 				{isSubmitted ? (
 					allowRetry && (
-						<Button
-							aria-describedby={feedbackId}
-							onClick={onReset}
-							variant="surface"
-						>
+						<Button onClick={onReset} variant="surface">
 							{t("common.tryAgain")}
 						</Button>
 					)
 				) : (
 					<Button
-						aria-describedby={feedbackId}
 						className={lessonLayout && "sm:min-w-44 sm:self-end"}
 						disabled={!canSubmit}
 						onClick={onSubmit}

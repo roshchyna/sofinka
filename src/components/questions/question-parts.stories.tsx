@@ -79,7 +79,6 @@ export const Shell: StoryObj = {
 			theme={questionThemes["single-choice"]}
 			canSubmit
 			isSubmitted={false}
-			footerText="Choose one answer."
 			onSubmit={fn()}
 			onReset={fn()}
 		>
