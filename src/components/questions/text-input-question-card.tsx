@@ -28,7 +28,6 @@ export function TextInputQuestionCard({
 	const theme = questionThemes[question.type];
 	const answers = getTextInputAnswers(question);
 	const normalizedAnswer = normalizeAnswer(answer);
-	const primaryAnswer = answers[0] ?? "";
 	const isCorrect = answers.some(
 		(correctAnswer) => normalizeAnswer(correctAnswer) === normalizedAnswer,
 	);
@@ -50,13 +49,6 @@ export function TextInputQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={Boolean(normalizedAnswer)}
-			footerText={
-				isSubmitted
-					? isCorrect
-						? t("questionCard.textInputCorrect")
-						: t("questionCard.textInputWrong", { answer: primaryAnswer })
-					: t("questionCard.textInputIdle")
-			}
 			isSubmitted={isSubmitted}
 			onReset={resetQuestion}
 			onSubmit={submitAnswer}

@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import { AnswerOptionButton } from "@/components/questions/answer-option-button";
 import { useMultipleAnswer } from "@/components/questions/answer-state";
 import { QuestionCardShell } from "@/components/questions/question-card-shell";
@@ -14,7 +13,6 @@ export function MultipleChoiceQuestionCard({
 	allowRetry,
 	lessonLayout,
 }: QuestionCardProps<MultipleChoiceQuestion>) {
-	const { t } = useTranslation();
 	const theme = questionThemes[question.type];
 	const answer = useMultipleAnswer(question.options, {
 		questionId: question.id,
@@ -26,13 +24,6 @@ export function MultipleChoiceQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
-			footerText={
-				answer.isSubmitted
-					? answer.isCorrect
-						? t("questionCard.multipleChoiceCorrect")
-						: t("questionCard.multipleChoiceWrong")
-					: t("questionCard.multipleChoiceIdle")
-			}
 			isSubmitted={answer.isSubmitted}
 			onReset={answer.resetAnswer}
 			onSubmit={answer.submitAnswer}

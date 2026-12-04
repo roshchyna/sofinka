@@ -79,17 +79,6 @@ export function SortingQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={isComplete}
-			footerText={
-				isSubmitted
-					? isCorrect
-						? t("questionCard.sortingCorrect")
-						: t("questionCard.sortingWrong")
-					: selectedItem
-						? t("questionCard.sortingPickGroup", {
-								item: selectedItem.label,
-							})
-						: t("questionCard.sortingIdle")
-			}
 			isSubmitted={isSubmitted}
 			onReset={resetQuestion}
 			onSubmit={submitAnswer}

@@ -29,13 +29,6 @@ export function ImageChoiceQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
-			footerText={
-				answer.isSubmitted
-					? answer.isCorrect
-						? t("questionCard.imageChoiceCorrect")
-						: t("questionCard.imageChoiceWrong")
-					: t("questionCard.imageChoiceIdle")
-			}
 			isSubmitted={answer.isSubmitted}
 			onReset={answer.resetAnswer}
 			onSubmit={answer.submitAnswer}

@@ -97,11 +97,6 @@ function ExerciseStep({
 					<h3 className="font-semibold">{copy.explanation}</h3>
 					<p className="leading-relaxed">{exercise.explanation}</p>
 					{narration}
-					{attempt.hintUsed && (
-						<p className="text-sm text-zinc-500 dark:text-zinc-400">
-							{copy.hintTitle}
-						</p>
-					)}
 				</CardContent>
 				<CardFooter className="flex-col items-stretch">{nextAction}</CardFooter>
 			</Card>

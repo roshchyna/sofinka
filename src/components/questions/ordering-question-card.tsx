@@ -67,13 +67,6 @@ export function OrderingQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={true}
-			footerText={
-				isSubmitted
-					? isCorrect
-						? t("questionCard.orderingCorrect")
-						: t("questionCard.orderingWrong")
-					: t("questionCard.orderingIdle")
-			}
 			isSubmitted={isSubmitted}
 			onReset={resetQuestion}
 			onSubmit={submitAnswer}

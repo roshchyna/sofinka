@@ -25,13 +25,15 @@ export function LessonSummary({
 	return (
 		<Card className="rounded-2xl">
 			<CardHeader className="gap-4">
-				<Trophy
-					aria-hidden="true"
-					className="size-10 text-pink-600 dark:text-pink-300"
-				/>
-				<h1 tabIndex={-1} className="font-semibold text-3xl">
-					{session.mode === "review" ? copy.reviewSummary : copy.summary}
-				</h1>
+				<div className="flex gap-4 ">
+					<Trophy
+						aria-hidden="true"
+						className="size-10 text-pink-600 dark:text-pink-300"
+					/>
+					<h1 tabIndex={-1} className="font-semibold text-3xl">
+						{session.mode === "review" ? copy.reviewSummary : copy.summary}
+					</h1>
+				</div>
 				<p className="leading-relaxed">{copy.summaryText}</p>
 				{narration}
 			</CardHeader>
@@ -59,7 +61,7 @@ export function LessonSummary({
 				<p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
 					{copy.supportNote}
 				</p>
-				<div className="flex flex-col gap-3 sm:flex-row">
+				<div className="flex flex-col gap-3 sm:flex-row justify-between items-center">
 					<Button asChild size="2xl">
 						<Link
 							to="/$language/learn/$courseId"

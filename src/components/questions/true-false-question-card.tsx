@@ -44,13 +44,6 @@ export function TrueFalseQuestionCard({
 			allowRetry={allowRetry}
 			lessonLayout={lessonLayout}
 			canSubmit={answer.canSubmit}
-			footerText={
-				answer.isSubmitted
-					? answer.isCorrect
-						? t("questionCard.trueFalseCorrect")
-						: t("questionCard.trueFalseWrong")
-					: t("questionCard.trueFalseIdle")
-			}
 			isSubmitted={answer.isSubmitted}
 			onReset={answer.resetAnswer}
 			onSubmit={answer.submitAnswer}

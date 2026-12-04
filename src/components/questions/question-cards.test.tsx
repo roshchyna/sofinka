@@ -87,9 +87,6 @@ describe("question card smoke tests", () => {
 		fireEvent.click(screen.getByRole("radio", { name: "Пингвин" }));
 		fireEvent.click(screen.getByRole("button", { name: "Проверить" }));
 
-		expect(screen.getByRole("status").textContent).toBe(
-			"Верно. Это лишний вариант.",
-		);
 		expect(
 			screen.getByRole("radio", {
 				name: /Пингвин.*Правильный вариант\./,
@@ -123,10 +120,19 @@ describe("question card smoke tests", () => {
 		fireEvent.click(four);
 		fireEvent.click(screen.getByRole("button", { name: "Проверить" }));
 
-		expect(screen.getByRole("status").textContent).toBe(
-			"Верно. Ты выбрал все правильные ответы.",
-		);
-		expect(two.getAttribute("aria-checked")).toBe("true");
+		expect(
+			screen.getByRole("checkbox", {
+				name: /2.*Правильный вариант\./,
+				checked: true,
+			}),
+		).toBeTruthy();
+		expect(
+			screen.getByRole("checkbox", {
+				name: /4.*Правильный вариант\./,
+				checked: true,
+			}),
+		).toBeTruthy();
+		expect(rewardCorrectAnswerMock).toHaveBeenCalledTimes(1);
 	});
 
 	it("accepts true-false answer from options.isCorrect", () => {
@@ -147,9 +153,13 @@ describe("question card smoke tests", () => {
 		fireEvent.click(screen.getByRole("radio", { name: "Правда" }));
 		fireEvent.click(screen.getByRole("button", { name: "Проверить" }));
 
-		expect(screen.getByRole("status").textContent).toBe(
-			"Верно. Отлично рассуждаешь.",
-		);
+		expect(
+			screen.getByRole("radio", {
+				name: /Правда.*Правильный вариант\./,
+				checked: true,
+			}),
+		).toBeTruthy();
+
 		expect(rewardCorrectAnswerMock).toHaveBeenCalledTimes(1);
 	});
 
@@ -176,7 +186,11 @@ describe("question card smoke tests", () => {
 		);
 		fireEvent.click(screen.getByRole("button", { name: "Проверить" }));
 
-		expect(screen.getByRole("status").textContent).toBe("Верно. Ответ принят.");
+		expect(
+			screen.getByRole<HTMLInputElement>("textbox", {
+				name: "Как называется детёныш кошки?",
+			}).disabled,
+		).toBe(true);
 		expect(rewardCorrectAnswerMock).toHaveBeenCalledTimes(1);
 	});
 });
