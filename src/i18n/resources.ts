@@ -52,8 +52,9 @@ export const resources = {
 			},
 			constructor: {
 				title: "Quiz constructor",
-				description:
-					"Create questions, edit them, and save them in Local Storage.",
+				createManually: "Create a question manually",
+				createWithAi: "Generate with AI",
+				aiQuestionLimit: "Up to 10 questions at a time",
 				savedTitle: "Saved questions",
 				savedDescription: "{{count}} questions in Local Storage.",
 				typeLabel: "Question type",
@@ -228,8 +229,9 @@ export const resources = {
 			},
 			constructor: {
 				title: "Конструктор тестів",
-				description:
-					"Створюй запитання, редагуй їх і зберігай у Local Storage.",
+				createManually: "Створити запитання вручну",
+				createWithAi: "Згенерувати з ШІ",
+				aiQuestionLimit: "До 10 запитань за раз",
 				savedTitle: "Збережені запитання",
 				savedDescription: "{{count}} запитань у Local Storage.",
 				typeLabel: "Тип запитання",
@@ -403,8 +405,9 @@ export const resources = {
 			},
 			constructor: {
 				title: "Конструктор тестов",
-				description:
-					"Создавай вопросы, редактируй их и сохраняй в Local Storage.",
+				createManually: "Создать вопрос вручную",
+				createWithAi: "Сгенерировать с ИИ",
+				aiQuestionLimit: "До 10 вопросов за раз",
 				savedTitle: "Сохранённые вопросы",
 				savedDescription: "{{count}} вопросов в Local Storage.",
 				typeLabel: "Тип вопроса",

@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
+import { Pencil, Sparkles } from "lucide-react";
+import {
+	type Dispatch,
+	type FormEvent,
+	type SetStateAction,
+	useEffect,
+	useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ChoiceOptionsEditor } from "@/components/constructor/choice-options-editor";
@@ -39,6 +46,15 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/ui/card";
+import {
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+} from "@/ui/dialog";
 import { Input } from "@/ui/input";
 import { Select } from "@/ui/select";
 import { Textarea } from "@/ui/textarea";
@@ -196,6 +212,9 @@ function QuestionTypeFields({
 	}
 }
 
+const creationButtonClassName =
+	"min-h-28 min-w-0 flex-col gap-1 px-3 text-center text-base leading-tight aria-expanded:border-rose-800 aria-expanded:bg-rose-800 aria-expanded:text-rose-50 aria-expanded:hover:bg-rose-900 dark:aria-expanded:border-rose-900 dark:aria-expanded:bg-rose-900/70 dark:aria-expanded:text-rose-100 dark:aria-expanded:hover:bg-rose-900";
+
 function ConstructorPage() {
 	const { i18n, t } = useTranslation();
 	const language = toLanguage(i18n.resolvedLanguage ?? i18n.language);
@@ -210,17 +229,21 @@ function ConstructorPage() {
 		createEmptyDraft(),
 	);
 	const [message, setMessage] = useState("");
+	const [manualDialogOpen, setManualDialogOpen] = useState(false);
+	const [showManualTitleError, setShowManualTitleError] = useState(false);
 
 	useEffect(() => {
 		setQuestions(getQuestions(language));
 	}, [language]);
 
-	function saveDraft() {
+	function saveDraft(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+
 		const id = Math.max(0, ...questions.map((item) => item.id)) + 1;
 		const question = toQuestion(draft, id);
 
 		if (!question) {
-			setMessage(t("constructor.addTitleMessage"));
+			setShowManualTitleError(true);
 			return;
 		}
 
@@ -228,6 +251,7 @@ function ConstructorPage() {
 		setQuestions(nextQuestions);
 		saveQuestions(nextQuestions, language);
 		setDraft(createEmptyDraft(draft.type));
+		setManualDialogOpen(false);
 		setMessage(t("constructor.questionAdded"));
 		toast.success(t("constructor.questionCreatedToast"));
 	}
@@ -308,34 +332,88 @@ function ConstructorPage() {
 			<div className="relative mx-auto grid w-full max-w-5xl gap-6">
 				<Card>
 					<CardHeader>
-						<div className="flex items-center justify-between gap-3">
-							<CardTitle>{t("constructor.title")}</CardTitle>
-							<GenerateQuestionsDialog onGenerated={addGeneratedQuestions} />
-						</div>
-
-						<CardDescription>{t("constructor.description")}</CardDescription>
+						<CardTitle className="text-center">
+							{t("constructor.title")}
+						</CardTitle>
 					</CardHeader>
-					<CardContent className="grid gap-4">
-						<QuestionDraftFields
-							draft={draft}
-							idPrefix="new-question"
-							setDraft={setDraft}
+					<CardContent className="grid gap-3 sm:grid-cols-2">
+						<Dialog
+							onOpenChange={(open) => {
+								setManualDialogOpen(open);
+								if (open) setShowManualTitleError(false);
+							}}
+							open={manualDialogOpen}
+						>
+							<DialogTrigger asChild>
+								<Button
+									className={creationButtonClassName}
+									size="2xl"
+									variant="outline"
+								>
+									<Pencil aria-hidden="true" />
+									{t("constructor.createManually")}
+								</Button>
+							</DialogTrigger>
+							<DialogContent
+								aria-describedby={undefined}
+								className="max-h-[90dvh] grid-rows-[auto_minmax(0,1fr)] sm:max-w-xl"
+							>
+								<DialogHeader className="pr-6">
+									<DialogTitle>{t("constructor.createManually")}</DialogTitle>
+								</DialogHeader>
+								<form
+									className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-4"
+									onSubmit={saveDraft}
+								>
+									<div className="min-h-0 overflow-y-auto p-1">
+										<QuestionDraftFields
+											draft={draft}
+											idPrefix="new-question"
+											setDraft={setDraft}
+										/>
+									</div>
+									<div className="grid gap-2">
+										<output className="text-sm text-rose-800 empty:hidden dark:text-rose-300">
+											{showManualTitleError && !draft.title.trim()
+												? t("constructor.addTitleMessage")
+												: ""}
+										</output>
+										<DialogFooter className="flex-row flex-wrap justify-end">
+											<Button
+												onClick={() => {
+													setDraft(createEmptyDraft(draft.type));
+													setShowManualTitleError(false);
+												}}
+												variant="outline"
+											>
+												{t("common.clear")}
+											</Button>
+											<DialogClose asChild>
+												<Button variant="surface">{t("common.cancel")}</Button>
+											</DialogClose>
+											<Button type="submit">{t("common.save")}</Button>
+										</DialogFooter>
+									</div>
+								</form>
+							</DialogContent>
+						</Dialog>
+						<GenerateQuestionsDialog
+							onGenerated={addGeneratedQuestions}
+							trigger={
+								<Button
+									className={creationButtonClassName}
+									size="2xl"
+									variant="outline"
+								>
+									<Sparkles aria-hidden="true" />
+									{t("constructor.createWithAi")}
+									<span className="text-xs font-normal">
+										{t("constructor.aiQuestionLimit")}
+									</span>
+								</Button>
+							}
 						/>
 					</CardContent>
-					<CardFooter className="flex-wrap justify-between">
-						<p className="text-sm text-zinc-500 dark:text-zinc-400">
-							{message}
-						</p>
-						<div className="flex gap-2">
-							<Button
-								onClick={() => setDraft(createEmptyDraft(draft.type))}
-								variant="surface"
-							>
-								{t("common.clear")}
-							</Button>
-							<Button onClick={saveDraft}>{t("common.save")}</Button>
-						</div>
-					</CardFooter>
 				</Card>
 
 				<Card>
@@ -346,6 +424,9 @@ function ConstructorPage() {
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="grid gap-3">
+						<output className="text-sm text-zinc-500 empty:hidden dark:text-zinc-400">
+							{message}
+						</output>
 						{questions.map((question, index) => {
 							const isEditing = editingQuestionId === question.id;
 

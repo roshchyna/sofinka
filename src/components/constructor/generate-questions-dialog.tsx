@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { Sparkles } from "lucide-react";
-import { useState } from "react";
+import { type ReactElement, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -32,6 +32,7 @@ import { Select } from "@/ui/select";
 
 interface GenerateQuestionsDialogProps {
 	onGenerated: (questions: Question[]) => void;
+	trigger?: ReactElement;
 }
 
 interface GenerateQuestionsRequest {
@@ -74,6 +75,7 @@ async function generateQuestions(payload: GenerateQuestionsMutationPayload) {
 
 export function GenerateQuestionsDialog({
 	onGenerated,
+	trigger,
 }: GenerateQuestionsDialogProps) {
 	const { i18n, t } = useTranslation();
 	const language = toLanguage(i18n.resolvedLanguage ?? i18n.language);
@@ -120,10 +122,12 @@ export function GenerateQuestionsDialog({
 			open={open}
 		>
 			<DialogTrigger asChild>
-				<Button>
-					<Sparkles className="size-4" />
-					{t("generate.action")}
-				</Button>
+				{trigger ?? (
+					<Button>
+						<Sparkles className="size-4" />
+						{t("generate.action")}
+					</Button>
+				)}
 			</DialogTrigger>
 			<DialogContent>
 				<form className="grid gap-5" onSubmit={submitForm}>
