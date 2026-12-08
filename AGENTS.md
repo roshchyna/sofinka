@@ -89,6 +89,7 @@ pnpm test:coverage            # Coverage; HTML report at coverage/index.html
   Lesson progress is shared across languages in `sofinka.learning.v1`, for one learner in the current browser, without cross-device sync.
 - Preserve stable lesson/exercise IDs and storage compatibility. Format changes must account for existing saved data.
 - Progress stores submitted answers and hint usage. Never overwrite malformed saved data with an empty state.
+- The demo uses age 8 for the quiz, Muza, and the AI question generator. The six-lesson math course begins with a narrated place-value warm-up. Grade 3 follow-ups are in `src/data/courses/math-grade-3.ts`. Saved version 1 follow-up sessions still use their original questions in `math-to-100-follow-ups.ts`.
 - Code also runs on the server: guard access to `window`, `document`, storage, and browser APIs, or access them in effects.
 - Put shared server logic in `server/`; update the matching `.d.mts` when changing a `.mjs` module's interface.
 - Question generation responses go through `parseModelJson` and `normalizeGeneratedResponse`; do not pass raw model output to question cards.

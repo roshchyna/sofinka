@@ -2,6 +2,7 @@ import { getLearningExercise, getMathCourse } from "@/data/courses/math-to-100";
 import { emptyLearningProgress, sessionKey } from "./session";
 import type {
 	LearningAttempt,
+	LearningLesson,
 	LearningProgress,
 	LearningSession,
 } from "./types";
@@ -29,20 +30,22 @@ function answerValue(value: unknown) {
 	);
 }
 
-function validAttempt(value: unknown): value is LearningAttempt {
+function validAttempt(
+	value: unknown,
+	lessons: readonly LearningLesson[],
+): value is LearningAttempt {
 	if (!record(value) || typeof value.exerciseId !== "string") return false;
-	const exercise = getMathCourse("en")
-		.publishedLessons.flatMap((lesson) => [
-			...lesson.exercises,
-			...lesson.reviewExercises,
-		])
-		.find((item) => item.id === value.exerciseId);
+	const exercise = lessons
+		.flatMap((lesson) => [...lesson.exercises, ...lesson.reviewExercises])
+		.find(
+			(item) =>
+				item.id === value.exerciseId && item.question.id === value.questionId,
+		);
 	return Boolean(
 		exercise &&
 			typeof value.sessionId === "string" &&
 			value.sessionId.length > 0 &&
 			value.id === `${value.sessionId}:${value.exerciseId}` &&
-			value.questionId === exercise.question.id &&
 			typeof value.isCorrect === "boolean" &&
 			typeof value.hintUsed === "boolean" &&
 			answerValue(value.value) &&
@@ -54,6 +57,7 @@ function validSession(
 	key: string,
 	value: unknown,
 	attempts: LearningAttempt[],
+	lessons: readonly LearningLesson[],
 ): value is LearningSession {
 	if (
 		!record(value) ||
@@ -63,13 +67,13 @@ function validSession(
 		(value.mode !== "lesson" && value.mode !== "review")
 	)
 		return false;
-	const lesson = getMathCourse("en").publishedLessons.find(
-		(item) => item.id === value.lessonId,
+	const lesson = lessons.find(
+		(item) =>
+			item.id === value.lessonId && item.version === value.lessonVersion,
 	);
 	if (
 		!lesson ||
 		key !== sessionKey(lesson.id, value.mode) ||
-		value.lessonVersion !== lesson.version ||
 		!strings(value.stepIds) ||
 		!strings(value.hintedExerciseIds) ||
 		typeof value.currentStepId !== "string" ||
@@ -123,6 +127,10 @@ export function parseLearningProgress(raw: string): LearningProgress | null {
 	try {
 		const value: unknown = JSON.parse(raw);
 		const course = getMathCourse("en");
+		const lessons = [
+			...course.publishedLessons,
+			...getMathCourse("en", 1).publishedLessons,
+		];
 		if (
 			!record(value) ||
 			value.schemaVersion !== 1 ||
@@ -130,7 +138,7 @@ export function parseLearningProgress(raw: string): LearningProgress | null {
 			!record(value.sessions) ||
 			!record(value.reviews) ||
 			!Array.isArray(value.attempts) ||
-			!value.attempts.every(validAttempt)
+			!value.attempts.every((attempt) => validAttempt(attempt, lessons))
 		)
 			return null;
 		const attempts = value.attempts;
@@ -138,7 +146,7 @@ export function parseLearningProgress(raw: string): LearningProgress | null {
 			return null;
 		if (
 			!Object.entries(value.sessions).every(([key, session]) =>
-				validSession(key, session, attempts),
+				validSession(key, session, attempts, lessons),
 			)
 		)
 			return null;

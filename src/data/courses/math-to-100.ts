@@ -2,7 +2,15 @@ import type {
 	ChoiceOption,
 	Question,
 } from "@/components/questions/question-types";
+import {
+	getGrade3MathCopy,
+	upgradeMathLessons,
+} from "@/data/courses/math-grade-3";
 import { mathTo100Copy } from "@/data/courses/math-to-100-copy";
+import {
+	getMathFollowUps,
+	MATH_FOLLOW_UP_IDS,
+} from "@/data/courses/math-to-100-follow-ups";
 import type { Language } from "@/i18n/languages";
 import type {
 	LearningCourse,
@@ -13,14 +21,7 @@ import type {
 export const MATH_COURSE_ID = "math-to-100";
 export const FIRST_LESSON_ID = "tens-and-ones";
 export const PLACE_VALUE_SKILL_ID = "two-digit-place-value";
-const lessonIds = [
-	FIRST_LESSON_ID,
-	"reach-the-next-ten",
-	"add-across-a-ten",
-	"subtract-across-a-ten",
-	"check-your-answer",
-	"number-stories",
-];
+const lessonIds = [FIRST_LESSON_ID, ...MATH_FOLLOW_UP_IDS];
 const exerciseIds = [
 	"split-34",
 	"tens-52",
@@ -41,7 +42,10 @@ function options(labels: string[], correct: string): ChoiceOption[] {
 	}));
 }
 
-export function getMathCourse(language: Language): LearningCourse {
+export function getMathCourse(
+	language: Language,
+	lessonVersion = 2,
+): LearningCourse {
 	const copy = mathTo100Copy[language];
 	const definitions: Question[] = [
 		{
@@ -142,17 +146,29 @@ export function getMathCourse(language: Language): LearningCourse {
 		exercises: exercises.slice(0, 6),
 		reviewExercises: exercises.slice(6),
 	};
+	const originalOutline = lessonIds.map((id, i) => ({
+		id,
+		title: copy.lessons[i][0],
+		goal: copy.lessons[i][1],
+	}));
+	const followUps = getMathFollowUps(language, originalOutline);
+	const current = lessonVersion !== 1;
+	const publishedLessons = [
+		lesson,
+		...(current ? upgradeMathLessons(language, followUps) : followUps),
+	];
 	return {
 		id: MATH_COURSE_ID,
 		version: 1,
-		title: copy.title,
-		description: copy.description,
-		lessons: lessonIds.map((id, i) => ({
+		...(current
+			? getGrade3MathCopy(language)
+			: { title: copy.title, description: copy.description }),
+		lessons: publishedLessons.map(({ id, title, goal }) => ({
 			id,
-			title: copy.lessons[i][0],
-			goal: copy.lessons[i][1],
+			title,
+			goal,
 		})),
-		publishedLessons: [lesson],
+		publishedLessons,
 	};
 }
 

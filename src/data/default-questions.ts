@@ -1,401 +1,202 @@
 import type { Question } from "@/components/questions/question-types";
 import { DEFAULT_LANGUAGE, type Language } from "@/i18n/languages";
 
+const quizCopy = {
+	en: {
+		titles: [
+			"What is 268 + 157?",
+			"Which expressions equal 24?",
+			"The fractions 1/2 and 2/4 name the same amount.",
+			"Match each number with its value rounded to the nearest hundred.",
+			"Put the fractions in order from least to greatest.",
+			"Sort the statements into true and false.",
+			"A class has 6 boxes with 8 pencils in each. It gives away 13 pencils. How many are left?",
+			"Which figure is a quadrilateral?",
+			"Which expression gives a different result from the other three?",
+		],
+		explanations: [
+			"425. Add 100, then 50, then 7: 268 → 368 → 418 → 425.",
+			"6 × 4, 3 × 8, and 8 + 8 + 8 all equal 24. 5 × 4 equals 20.",
+			"True. Two out of four equal parts cover the same amount as one out of two equal parts.",
+			"331 rounds to 300, 572 to 600, and 849 to 800. Pick the closer hundred each time.",
+			"1/8 < 3/8 < 5/8 < 7/8. The pieces are all eighths, so count how many pieces each fraction has.",
+			"3 × 8 = 24 and 42 ÷ 7 = 6 are true. The other results are 5 × 6 = 30 and 32 ÷ 4 = 8.",
+			"35 pencils. The six boxes hold 6 × 8 = 48 pencils. After giving away 13, 48 − 13 = 35 remain.",
+			"The square is a quadrilateral because it has four straight sides.",
+			"12 − 6 equals 6. The other three expressions all equal 8.",
+		],
+		all: "Choose all correct answers.",
+		match: "Choose a number, then select its rounded value.",
+		true: "True",
+		false: "False",
+		shapes: { circle: "Circle", triangle: "Triangle", square: "Square" },
+	},
+	ua: {
+		titles: [
+			"Скільки буде 268 + 157?",
+			"Які вирази дорівнюють 24?",
+			"Дроби 1/2 і 2/4 позначають однакову частину цілого.",
+			"З’єднай кожне число з результатом округлення до найближчої сотні.",
+			"Розташуй дроби від найменшого до найбільшого.",
+			"Розподіли твердження на правильні й неправильні.",
+			"У класі є 6 коробок по 8 олівців. Віддали 13 олівців. Скільки залишилося?",
+			"Яка фігура є чотирикутником?",
+			"Який вираз дає інший результат, ніж решта три?",
+		],
+		explanations: [
+			"425. Додай 100, потім 50, а тоді 7: 268 → 368 → 418 → 425.",
+			"6 × 4, 3 × 8 і 8 + 8 + 8 дорівнюють 24. А 5 × 4 дорівнює 20.",
+			"Правильно. Дві з чотирьох рівних частин — це стільки ж, скільки одна з двох рівних частин.",
+			"331 округлюємо до 300, 572 — до 600, а 849 — до 800. Щоразу обираємо ближчу сотню.",
+			"1/8 < 3/8 < 5/8 < 7/8. Усі частини — восьмі, тому порівнюємо їхню кількість.",
+			"3 × 8 = 24 і 42 ÷ 7 = 6 — правильні рівності. В інших прикладах 5 × 6 = 30, а 32 ÷ 4 = 8.",
+			"35 олівців. У шести коробках 6 × 8 = 48 олівців. Віддали 13, тому залишилося 48 − 13 = 35.",
+			"Квадрат — чотирикутник, бо має чотири прямі сторони.",
+			"12 − 6 дорівнює 6. Решта три вирази дорівнюють 8.",
+		],
+		all: "Обери всі правильні відповіді.",
+		match: "Обери число, а потім результат округлення.",
+		true: "Правильно",
+		false: "Неправильно",
+		shapes: { circle: "Круг", triangle: "Трикутник", square: "Квадрат" },
+	},
+	ru: {
+		titles: [
+			"Сколько будет 268 + 157?",
+			"Какие выражения равны 24?",
+			"Дроби 1/2 и 2/4 обозначают одинаковую часть целого.",
+			"Соедини каждое число с результатом округления до ближайшей сотни.",
+			"Расположи дроби от наименьшей к наибольшей.",
+			"Раздели утверждения на верные и неверные.",
+			"В классе есть 6 коробок по 8 карандашей. Отдали 13 карандашей. Сколько осталось?",
+			"Какая фигура является четырёхугольником?",
+			"Какое выражение даёт другой результат по сравнению с остальными тремя?",
+		],
+		explanations: [
+			"425. Прибавь 100, затем 50 и ещё 7: 268 → 368 → 418 → 425.",
+			"6 × 4, 3 × 8 и 8 + 8 + 8 равны 24. А 5 × 4 равно 20.",
+			"Верно. Две из четырёх равных частей — это столько же, сколько одна из двух равных частей.",
+			"331 округляем до 300, 572 — до 600, а 849 — до 800. Каждый раз выбираем ближайшую сотню.",
+			"1/8 < 3/8 < 5/8 < 7/8. Все доли — восьмые, поэтому сравниваем их количество.",
+			"3 × 8 = 24 и 42 ÷ 7 = 6 — верные равенства. В остальных примерах 5 × 6 = 30, а 32 ÷ 4 = 8.",
+			"35 карандашей. В шести коробках 6 × 8 = 48 карандашей. Отдали 13, поэтому осталось 48 − 13 = 35.",
+			"Квадрат — четырёхугольник, потому что у него четыре прямые стороны.",
+			"12 − 6 равно 6. Остальные три выражения равны 8.",
+		],
+		all: "Выбери все правильные ответы.",
+		match: "Выбери число, а затем результат округления.",
+		true: "Верно",
+		false: "Неверно",
+		shapes: { circle: "Круг", triangle: "Треугольник", square: "Квадрат" },
+	},
+};
+
+function makeDefaultQuestions(language: Language): Question[] {
+	const text = quizCopy[language];
+	const questions: Question[] = [
+		{
+			id: 1,
+			type: "single-choice",
+			title: text.titles[0],
+			options: ["415", "425", "435", "325"].map((label) => ({
+				id: label,
+				label,
+				isCorrect: label === "425",
+			})),
+		},
+		{
+			id: 2,
+			type: "multiple-choice",
+			title: text.titles[1],
+			description: text.all,
+			options: [
+				{ id: "multiply", label: "6 × 4", isCorrect: true },
+				{ id: "multiply-again", label: "3 × 8", isCorrect: true },
+				{ id: "add", label: "8 + 8 + 8", isCorrect: true },
+				{ id: "other", label: "5 × 4", isCorrect: false },
+			],
+		},
+		{ id: 3, type: "true-false", title: text.titles[2], answer: true },
+		{
+			id: 4,
+			type: "matching",
+			title: text.titles[3],
+			description: text.match,
+			pairs: [
+				{ id: "331", left: "331", right: "300" },
+				{ id: "572", left: "572", right: "600" },
+				{ id: "849", left: "849", right: "800" },
+			],
+		},
+		{
+			id: 5,
+			type: "ordering",
+			title: text.titles[4],
+			items: ["1/8", "3/8", "5/8", "7/8"].map((label) => ({
+				id: label,
+				label,
+			})),
+		},
+		{
+			id: 6,
+			type: "sorting",
+			title: text.titles[5],
+			categories: [
+				{ id: "true", label: text.true },
+				{ id: "false", label: text.false },
+			],
+			items: [
+				{ id: "product-24", label: "3 × 8 = 24", categoryId: "true" },
+				{ id: "quotient-6", label: "42 ÷ 7 = 6", categoryId: "true" },
+				{ id: "product-30", label: "5 × 6 = 35", categoryId: "false" },
+				{ id: "quotient-8", label: "32 ÷ 4 = 6", categoryId: "false" },
+			],
+		},
+		{
+			id: 7,
+			type: "text-input",
+			title: text.titles[6],
+			inputMode: "numeric",
+			answers: ["35"],
+		},
+		{
+			id: 8,
+			type: "image-choice",
+			title: text.titles[7],
+			options: (["circle", "triangle", "square"] as const).map((id) => ({
+				id,
+				label: text.shapes[id],
+				imageSrc: `/quiz/${id}.svg`,
+				imageAlt: text.shapes[id],
+				isCorrect: id === "square",
+			})),
+		},
+		{
+			id: 9,
+			type: "odd-one-out",
+			title: text.titles[8],
+			options: [
+				{ id: "multiply", label: "2 × 4", isCorrect: false },
+				{ id: "add", label: "4 + 4", isCorrect: false },
+				{ id: "divide", label: "56 ÷ 7", isCorrect: false },
+				{ id: "subtract", label: "12 − 6", isCorrect: true },
+			],
+		},
+	];
+	return questions.map((question, index) => ({
+		...question,
+		explanation: text.explanations[index],
+	}));
+}
+
 export const defaultQuestionsByLanguage: Record<Language, Question[]> = {
-	en: [
-		{
-			id: 1,
-			type: "single-choice",
-			title: "What is 2 + 2?",
-			description: "Choose one correct answer from four options.",
-			options: [
-				{ id: "three", label: "3", isCorrect: false },
-				{ id: "four", label: "4", isCorrect: true },
-				{ id: "five", label: "5", isCorrect: false },
-				{ id: "six", label: "6", isCorrect: false },
-			],
-		},
-		{
-			id: 2,
-			type: "multiple-choice",
-			title: "Which examples give the answer 4?",
-			description: "Choose all correct options.",
-			options: [
-				{ id: "two-plus-two", label: "2 + 2", isCorrect: true },
-				{ id: "three-plus-one", label: "3 + 1", isCorrect: true },
-				{ id: "five-minus-one", label: "5 - 1", isCorrect: true },
-				{ id: "six-minus-one", label: "6 - 1", isCorrect: false },
-			],
-		},
-		{
-			id: 3,
-			type: "true-false",
-			title: "A triangle has three sides.",
-			description: "Decide whether this is true or false.",
-			answer: true,
-		},
-		{
-			id: 4,
-			type: "matching",
-			title: "Match the animal with its sound.",
-			description:
-				"First choose an animal on the left, then a matching sound on the right.",
-			pairs: [
-				{ id: "cat", left: "Cat", right: "Meow" },
-				{ id: "dog", left: "Dog", right: "Woof" },
-				{ id: "cow", left: "Cow", right: "Moo" },
-				{ id: "duck", left: "Duck", right: "Quack" },
-			],
-		},
-		{
-			id: 5,
-			type: "ordering",
-			title: "Put the parts of the day in order.",
-			description: "Start with morning and finish with night.",
-			items: [
-				{ id: "morning", label: "Morning" },
-				{ id: "day", label: "Day" },
-				{ id: "evening", label: "Evening" },
-				{ id: "night", label: "Night" },
-			],
-		},
-		{
-			id: 6,
-			type: "sorting",
-			title: "Sort the food into groups.",
-			description: "Choose an item and place it in the right group.",
-			categories: [
-				{ id: "fruit", label: "Fruit" },
-				{ id: "vegetable", label: "Vegetables" },
-			],
-			items: [
-				{ id: "apple", label: "Apple", categoryId: "fruit" },
-				{ id: "banana", label: "Banana", categoryId: "fruit" },
-				{ id: "carrot", label: "Carrot", categoryId: "vegetable" },
-				{ id: "cucumber", label: "Cucumber", categoryId: "vegetable" },
-			],
-		},
-		{
-			id: 7,
-			type: "text-input",
-			title: "What is a baby cat called?",
-			description: "Write the answer in one word.",
-			placeholder: "For example: kitten",
-			answers: ["kitten"],
-		},
-		{
-			id: 8,
-			type: "image-choice",
-			title: "Where is the circle?",
-			description: "Choose the picture with a circle.",
-			options: [
-				{
-					id: "circle",
-					label: "Circle",
-					imageSrc: "/quiz/circle.svg",
-					imageAlt: "Blue circle",
-					isCorrect: true,
-				},
-				{
-					id: "triangle",
-					label: "Triangle",
-					imageSrc: "/quiz/triangle.svg",
-					imageAlt: "Yellow triangle",
-					isCorrect: false,
-				},
-				{
-					id: "square",
-					label: "Square",
-					imageSrc: "/quiz/square.svg",
-					imageAlt: "Green square",
-					isCorrect: false,
-				},
-				{
-					id: "star",
-					label: "Star",
-					imageSrc: "/quiz/star.svg",
-					imageAlt: "Pink star",
-					isCorrect: false,
-				},
-			],
-		},
-		{
-			id: 9,
-			type: "odd-one-out",
-			title: "Find the odd one out.",
-			description: "Three words are similar, and one does not fit.",
-			options: [
-				{ id: "apple", label: "Apple", isCorrect: false },
-				{ id: "banana", label: "Banana", isCorrect: false },
-				{ id: "pear", label: "Pear", isCorrect: false },
-				{ id: "car", label: "Car", isCorrect: true },
-			],
-		},
-	],
-	ua: [
-		{
-			id: 1,
-			type: "single-choice",
-			title: "Скільки буде 2 + 2?",
-			description: "Обери одну правильну відповідь із чотирьох варіантів.",
-			options: [
-				{ id: "three", label: "3", isCorrect: false },
-				{ id: "four", label: "4", isCorrect: true },
-				{ id: "five", label: "5", isCorrect: false },
-				{ id: "six", label: "6", isCorrect: false },
-			],
-		},
-		{
-			id: 2,
-			type: "multiple-choice",
-			title: "Які приклади дають відповідь 4?",
-			description: "Обери всі правильні варіанти.",
-			options: [
-				{ id: "two-plus-two", label: "2 + 2", isCorrect: true },
-				{ id: "three-plus-one", label: "3 + 1", isCorrect: true },
-				{ id: "five-minus-one", label: "5 - 1", isCorrect: true },
-				{ id: "six-minus-one", label: "6 - 1", isCorrect: false },
-			],
-		},
-		{
-			id: 3,
-			type: "true-false",
-			title: "У трикутника три сторони.",
-			description: "Визнач, правда це чи неправда.",
-			answer: true,
-		},
-		{
-			id: 4,
-			type: "matching",
-			title: "З'єднай тварину та її звук.",
-			description:
-				"Спочатку обери тварину ліворуч, потім відповідний звук праворуч.",
-			pairs: [
-				{ id: "cat", left: "Кішка", right: "Няв" },
-				{ id: "dog", left: "Собака", right: "Гав" },
-				{ id: "cow", left: "Корова", right: "Му" },
-				{ id: "duck", left: "Качка", right: "Кря" },
-			],
-		},
-		{
-			id: 5,
-			type: "ordering",
-			title: "Розстав частини дня по порядку.",
-			description: "Почни з ранку та закінчи ніччю.",
-			items: [
-				{ id: "morning", label: "Ранок" },
-				{ id: "day", label: "День" },
-				{ id: "evening", label: "Вечір" },
-				{ id: "night", label: "Ніч" },
-			],
-		},
-		{
-			id: 6,
-			type: "sorting",
-			title: "Розклади їжу за групами.",
-			description: "Обери предмет і поклади його в правильну групу.",
-			categories: [
-				{ id: "fruit", label: "Фрукти" },
-				{ id: "vegetable", label: "Овочі" },
-			],
-			items: [
-				{ id: "apple", label: "Яблуко", categoryId: "fruit" },
-				{ id: "banana", label: "Банан", categoryId: "fruit" },
-				{ id: "carrot", label: "Морква", categoryId: "vegetable" },
-				{ id: "cucumber", label: "Огірок", categoryId: "vegetable" },
-			],
-		},
-		{
-			id: 7,
-			type: "text-input",
-			title: "Як називається дитинча кішки?",
-			description: "Напиши відповідь одним словом.",
-			placeholder: "Наприклад: кошеня",
-			answers: ["кошеня"],
-		},
-		{
-			id: 8,
-			type: "image-choice",
-			title: "Де коло?",
-			description: "Обери картинку з колом.",
-			options: [
-				{
-					id: "circle",
-					label: "Коло",
-					imageSrc: "/quiz/circle.svg",
-					imageAlt: "Синє коло",
-					isCorrect: true,
-				},
-				{
-					id: "triangle",
-					label: "Трикутник",
-					imageSrc: "/quiz/triangle.svg",
-					imageAlt: "Жовтий трикутник",
-					isCorrect: false,
-				},
-				{
-					id: "square",
-					label: "Квадрат",
-					imageSrc: "/quiz/square.svg",
-					imageAlt: "Зелений квадрат",
-					isCorrect: false,
-				},
-				{
-					id: "star",
-					label: "Зірка",
-					imageSrc: "/quiz/star.svg",
-					imageAlt: "Рожева зірка",
-					isCorrect: false,
-				},
-			],
-		},
-		{
-			id: 9,
-			type: "odd-one-out",
-			title: "Знайди зайве.",
-			description: "Три слова схожі, а одне не підходить.",
-			options: [
-				{ id: "apple", label: "Яблуко", isCorrect: false },
-				{ id: "banana", label: "Банан", isCorrect: false },
-				{ id: "pear", label: "Груша", isCorrect: false },
-				{ id: "car", label: "Машина", isCorrect: true },
-			],
-		},
-	],
-	ru: [
-		{
-			id: 1,
-			type: "single-choice",
-			title: "Сколько будет 2 + 2?",
-			description: "Выбери один правильный ответ из четырёх вариантов.",
-			options: [
-				{ id: "three", label: "3", isCorrect: false },
-				{ id: "four", label: "4", isCorrect: true },
-				{ id: "five", label: "5", isCorrect: false },
-				{ id: "six", label: "6", isCorrect: false },
-			],
-		},
-		{
-			id: 2,
-			type: "multiple-choice",
-			title: "Какие примеры дают ответ 4?",
-			description: "Выбери все правильные варианты.",
-			options: [
-				{ id: "two-plus-two", label: "2 + 2", isCorrect: true },
-				{ id: "three-plus-one", label: "3 + 1", isCorrect: true },
-				{ id: "five-minus-one", label: "5 - 1", isCorrect: true },
-				{ id: "six-minus-one", label: "6 - 1", isCorrect: false },
-			],
-		},
-		{
-			id: 3,
-			type: "true-false",
-			title: "У треугольника три стороны.",
-			description: "Определи, правда это или неправда.",
-			answer: true,
-		},
-		{
-			id: 4,
-			type: "matching",
-			title: "Соедини животное и его звук.",
-			description:
-				"Сначала выбери животное слева, затем подходящий звук справа.",
-			pairs: [
-				{ id: "cat", left: "Кошка", right: "Мяу" },
-				{ id: "dog", left: "Собака", right: "Гав" },
-				{ id: "cow", left: "Корова", right: "Му" },
-				{ id: "duck", left: "Утка", right: "Кря" },
-			],
-		},
-		{
-			id: 5,
-			type: "ordering",
-			title: "Расставь части дня по порядку.",
-			description: "Начни с утра и закончи ночью.",
-			items: [
-				{ id: "morning", label: "Утро" },
-				{ id: "day", label: "День" },
-				{ id: "evening", label: "Вечер" },
-				{ id: "night", label: "Ночь" },
-			],
-		},
-		{
-			id: 6,
-			type: "sorting",
-			title: "Разложи еду по группам.",
-			description: "Выбери предмет и положи его в правильную группу.",
-			categories: [
-				{ id: "fruit", label: "Фрукты" },
-				{ id: "vegetable", label: "Овощи" },
-			],
-			items: [
-				{ id: "apple", label: "Яблоко", categoryId: "fruit" },
-				{ id: "banana", label: "Банан", categoryId: "fruit" },
-				{ id: "carrot", label: "Морковь", categoryId: "vegetable" },
-				{ id: "cucumber", label: "Огурец", categoryId: "vegetable" },
-			],
-		},
-		{
-			id: 7,
-			type: "text-input",
-			title: "Как называется детёныш кошки?",
-			description: "Напиши ответ одним словом.",
-			placeholder: "Например: котёнок",
-			answers: ["котёнок", "котенок"],
-		},
-		{
-			id: 8,
-			type: "image-choice",
-			title: "Где круг?",
-			description: "Выбери картинку с кругом.",
-			options: [
-				{
-					id: "circle",
-					label: "Круг",
-					imageSrc: "/quiz/circle.svg",
-					imageAlt: "Синий круг",
-					isCorrect: true,
-				},
-				{
-					id: "triangle",
-					label: "Треугольник",
-					imageSrc: "/quiz/triangle.svg",
-					imageAlt: "Жёлтый треугольник",
-					isCorrect: false,
-				},
-				{
-					id: "square",
-					label: "Квадрат",
-					imageSrc: "/quiz/square.svg",
-					imageAlt: "Зелёный квадрат",
-					isCorrect: false,
-				},
-				{
-					id: "star",
-					label: "Звезда",
-					imageSrc: "/quiz/star.svg",
-					imageAlt: "Розовая звезда",
-					isCorrect: false,
-				},
-			],
-		},
-		{
-			id: 9,
-			type: "odd-one-out",
-			title: "Найди лишнее.",
-			description: "Три слова похожи, а одно не подходит.",
-			options: [
-				{ id: "apple", label: "Яблоко", isCorrect: false },
-				{ id: "banana", label: "Банан", isCorrect: false },
-				{ id: "pear", label: "Груша", isCorrect: false },
-				{ id: "car", label: "Машина", isCorrect: true },
-			],
-		},
-	],
+	en: makeDefaultQuestions("en"),
+	ua: makeDefaultQuestions("ua"),
+	ru: makeDefaultQuestions("ru"),
 };
 
 export const defaultQuestions = defaultQuestionsByLanguage[DEFAULT_LANGUAGE];
 
-export function getDefaultQuestions(language: Language = DEFAULT_LANGUAGE) {
+export function getDefaultQuestions(language: Language): Question[] {
 	return defaultQuestionsByLanguage[language];
 }

@@ -15,7 +15,7 @@ import {
 	type LanguageName,
 	toLanguage,
 } from "@/i18n/languages";
-import { getChildAge } from "@/lib/child-age-storage";
+import { DEMO_CHILD_AGE } from "@/lib/child-age-storage";
 import { Button } from "@/ui/button";
 import {
 	Dialog,
@@ -81,7 +81,6 @@ export function GenerateQuestionsDialog({
 	const language = toLanguage(i18n.resolvedLanguage ?? i18n.language);
 	const [open, setOpen] = useState(false);
 	const [topic, setTopic] = useState(() => t("generate.defaultTopic"));
-	const [age, setAge] = useState(() => String(getChildAge()));
 	const [count, setCount] = useState("1");
 	const [type, setType] = useState<QuestionType>("single-choice");
 
@@ -100,11 +99,11 @@ export function GenerateQuestionsDialog({
 	function submitForm(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 
-		if (age.trim() === "" || count.trim() === "") return;
+		if (count.trim() === "") return;
 
 		mutation.mutate({
 			topic: topic.trim(),
-			age: Number(age),
+			age: DEMO_CHILD_AGE,
 			count: Number(count),
 			language: getLanguageName(language),
 			type,
@@ -114,13 +113,7 @@ export function GenerateQuestionsDialog({
 	}
 
 	return (
-		<Dialog
-			onOpenChange={(nextOpen) => {
-				setOpen(nextOpen);
-				if (nextOpen) setAge(String(getChildAge()));
-			}}
-			open={open}
-		>
+		<Dialog onOpenChange={setOpen} open={open}>
 			<DialogTrigger asChild>
 				{trigger ?? (
 					<Button>
@@ -156,11 +149,9 @@ export function GenerateQuestionsDialog({
 								</label>
 								<Input
 									id="generate-age"
-									min={3}
-									onChange={(event) => setAge(event.target.value)}
-									required
+									readOnly
 									type="number"
-									value={age}
+									value={DEMO_CHILD_AGE}
 								/>
 							</div>
 

@@ -22,7 +22,28 @@ export function WorkedExample({
 	action?: ReactNode;
 }) {
 	const copy = learningCopy[language];
-	const { tens, ones, explanation } = lesson.example;
+	const { example } = lesson;
+	if ("steps" in example)
+		return (
+			<Card className="rounded-2xl border-pink-200 dark:border-pink-900/60">
+				<CardHeader>
+					<CardTitle>{copy.workedExample}</CardTitle>
+				</CardHeader>
+				<CardContent className="grid gap-4">
+					<p className="leading-relaxed">{example.explanation}</p>
+					<ol className="grid gap-2 rounded-xl bg-pink-50 p-5 font-semibold tabular-nums dark:bg-pink-950/30">
+						{example.steps.map((step) => (
+							<li key={step}>{step}</li>
+						))}
+					</ol>
+				</CardContent>
+				{action && (
+					<CardFooter className="flex-col items-stretch">{action}</CardFooter>
+				)}
+			</Card>
+		);
+
+	const { tens, ones, explanation } = example;
 	return (
 		<Card className="overflow-hidden rounded-2xl border-pink-200 dark:border-pink-900/60">
 			<CardHeader>

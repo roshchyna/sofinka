@@ -213,7 +213,7 @@ function QuestionTypeFields({
 }
 
 const creationButtonClassName =
-	"min-h-28 min-w-0 flex-col gap-1 px-3 text-center text-base leading-tight aria-expanded:border-rose-800 aria-expanded:bg-rose-800 aria-expanded:text-rose-50 aria-expanded:hover:bg-rose-900 dark:aria-expanded:border-rose-900 dark:aria-expanded:bg-rose-900/70 dark:aria-expanded:text-rose-100 dark:aria-expanded:hover:bg-rose-900";
+	"min-h-28 min-w-0 flex-col gap-1 bg-zinc-100 px-3 text-center text-base leading-tight hover:bg-zinc-200 aria-expanded:border-rose-800 aria-expanded:bg-rose-800 aria-expanded:text-rose-50 aria-expanded:hover:bg-rose-900 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:aria-expanded:border-rose-900 dark:aria-expanded:bg-rose-900/70 dark:aria-expanded:text-rose-100 dark:aria-expanded:hover:bg-rose-900";
 
 function ConstructorPage() {
 	const { i18n, t } = useTranslation();

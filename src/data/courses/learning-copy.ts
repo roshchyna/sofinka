@@ -3,7 +3,7 @@ import type { Language } from "@/i18n/languages";
 const en = {
 	nav: "Learn",
 	title: "My lessons",
-	eyebrow: "Math · ages 7–8",
+	eyebrow: "Math · age 8 · Grade 3",
 	start: "Start lesson",
 	resume: "Continue lesson",
 	review: "Practice again",
@@ -13,8 +13,6 @@ const en = {
 	inProgress: "In progress",
 	notStarted: "Ready to start",
 	courseProgress: "Lessons completed",
-	firstRelease:
-		"The first lesson is ready. The next five lessons are being prepared.",
 	localNote:
 		"Progress is saved in this browser for one learner. It does not sync to other devices.",
 	back: "Back to lessons",
@@ -26,9 +24,9 @@ const en = {
 	goal: "What we will learn",
 	lessonDetails:
 		"One worked example and six activities. Take your time; you can come back later.",
-	reviewDetails:
-		"Two activities with different numbers to revisit tens and ones.",
+	reviewDetails: "Two quick activities to revisit this lesson.",
 	example: "Let's explore 34",
+	workedExample: "Worked example",
 	tens: "Tens",
 	ones: "Ones",
 	exampleDiagram: "3 groups of 10 and 4 single blocks",
@@ -44,7 +42,7 @@ const en = {
 	summary: "Lesson complete!",
 	reviewSummary: "Practice complete!",
 	summaryText:
-		"You have practiced tens and ones. We will return to this skill with different examples.",
+		"You finished practicing this skill. You can come back for a quick review.",
 	correctCount: "Correct answers",
 	independentCount: "Correct without a hint",
 	supportNote:
@@ -65,7 +63,7 @@ export const learningCopy: Record<Language, typeof en> = {
 	ua: {
 		nav: "Навчання",
 		title: "Мої уроки",
-		eyebrow: "Математика · 7–8 років",
+		eyebrow: "Математика · 8 років · 3 клас",
 		start: "Почати урок",
 		resume: "Продовжити урок",
 		review: "Потренуватися ще",
@@ -75,7 +73,6 @@ export const learningCopy: Record<Language, typeof en> = {
 		inProgress: "Триває",
 		notStarted: "Можна починати",
 		courseProgress: "Пройдено уроків",
-		firstRelease: "Перший урок готовий. Наступні п'ять уроків готуються.",
 		localNote:
 			"Прогрес одного учня зберігається в цьому браузері. Між пристроями він не синхронізується.",
 		back: "До уроків",
@@ -87,9 +84,9 @@ export const learningCopy: Record<Language, typeof en> = {
 		goal: "Чого навчимося",
 		lessonDetails:
 			"Один розібраний приклад і шість завдань. Не поспішай: можна повернутися пізніше.",
-		reviewDetails:
-			"Два завдання з іншими числами, щоб повторити десятки й одиниці.",
+		reviewDetails: "Два короткі завдання, щоб повторити цей урок.",
 		example: "Розберімо число 34",
+		workedExample: "Розібраний приклад",
 		tens: "Десятки",
 		ones: "Одиниці",
 		exampleDiagram: "3 групи по 10 і 4 окремі квадратики",
@@ -104,8 +101,7 @@ export const learningCopy: Record<Language, typeof en> = {
 		of: "з",
 		summary: "Урок завершено!",
 		reviewSummary: "Тренування завершено!",
-		summaryText:
-			"Ти потренувався з десятками й одиницями. Ми повернемося до цього вміння з іншими прикладами.",
+		summaryText: "Ти потренував цю навичку. Можна повернутися й повторити її.",
 		correctCount: "Правильні відповіді",
 		independentCount: "Правильно без підказки",
 		supportNote:
@@ -123,7 +119,7 @@ export const learningCopy: Record<Language, typeof en> = {
 	ru: {
 		nav: "Учиться",
 		title: "Мои уроки",
-		eyebrow: "Математика · 7–8 лет",
+		eyebrow: "Математика · 8 лет · 3 класс",
 		start: "Начать урок",
 		resume: "Продолжить урок",
 		review: "Потренироваться ещё",
@@ -133,7 +129,6 @@ export const learningCopy: Record<Language, typeof en> = {
 		inProgress: "В процессе",
 		notStarted: "Можно начинать",
 		courseProgress: "Пройдено уроков",
-		firstRelease: "Первый урок готов. Следующие пять уроков готовятся.",
 		localNote:
 			"Прогресс одного ученика сохраняется в этом браузере. Между устройствами он не синхронизируется.",
 		back: "К урокам",
@@ -145,9 +140,9 @@ export const learningCopy: Record<Language, typeof en> = {
 		goal: "Чему научимся",
 		lessonDetails:
 			"Один разобранный пример и шесть заданий. Не спеши: можно вернуться позже.",
-		reviewDetails:
-			"Два задания с другими числами, чтобы повторить десятки и единицы.",
+		reviewDetails: "Два коротких задания, чтобы повторить этот урок.",
 		example: "Разберём число 34",
+		workedExample: "Разобранный пример",
 		tens: "Десятки",
 		ones: "Единицы",
 		exampleDiagram: "3 группы по 10 и 4 отдельных квадратика",
@@ -162,8 +157,7 @@ export const learningCopy: Record<Language, typeof en> = {
 		of: "из",
 		summary: "Урок завершён!",
 		reviewSummary: "Тренировка завершена!",
-		summaryText:
-			"Ты потренировался с десятками и единицами. Мы вернёмся к этому навыку с другими примерами.",
+		summaryText: "Ты потренировал этот навык. Можно вернуться и повторить его.",
 		correctCount: "Правильные ответы",
 		independentCount: "Правильно без подсказки",
 		supportNote:

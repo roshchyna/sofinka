@@ -18,12 +18,7 @@ import { getMuzaCopy } from "@/components/muza-assistant/copy";
 import { learningCopy } from "@/data/courses/learning-copy";
 import { MATH_COURSE_ID } from "@/data/courses/math-to-100";
 import { type Language, languageOptions, toLanguage } from "@/i18n/languages";
-import {
-	CHILD_AGE_CHANGED_EVENT,
-	childAgeOptions,
-	getChildAge,
-	saveChildAge,
-} from "@/lib/child-age-storage";
+import { DEMO_CHILD_AGE } from "@/lib/child-age-storage";
 import { saveLanguage } from "@/lib/language-storage";
 import { getLocalizedPath } from "@/lib/localized-path";
 import { setTheme, updateTheme } from "@/lib/theme";
@@ -54,9 +49,7 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 	const pathSegments = pathname.split("/").filter(Boolean);
 	const isLearningPage = pathSegments[1] === "learn";
 	const isLearningLesson = isLearningPage && pathSegments.length === 4;
-	const childAgeOverride = isLearningPage ? 8 : undefined;
 	const { i18n, t } = useTranslation();
-	const [childAge, setChildAge] = useState(7);
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isFluidEffectEnabled, setIsFluidEffectEnabled] = useState(false);
 	const isTransitioning = useRouterState({
@@ -65,19 +58,9 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 	const muzaCopy = getMuzaCopy(language);
 
 	useEffect(() => {
-		const syncChildAge = () => setChildAge(getChildAge());
-
-		syncChildAge();
 		setIsFluidEffectEnabled(
 			window.localStorage.getItem(FLUID_EFFECT_STORAGE_KEY) !== "false",
 		);
-		window.addEventListener(CHILD_AGE_CHANGED_EVENT, syncChildAge);
-		window.addEventListener("storage", syncChildAge);
-
-		return () => {
-			window.removeEventListener(CHILD_AGE_CHANGED_EVENT, syncChildAge);
-			window.removeEventListener("storage", syncChildAge);
-		};
 	}, []);
 
 	useEffect(() => {
@@ -118,11 +101,6 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 		});
 	}
 
-	function changeChildAge(age: number) {
-		setChildAge(age);
-		saveChildAge(age);
-	}
-
 	function changeLanguage(nextLanguage: Language) {
 		saveLanguage(nextLanguage);
 		document.documentElement.lang = nextLanguage;
@@ -145,7 +123,6 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 		const fieldClassName = isMobile
 			? "flex items-center justify-between gap-3 rounded-md border border-zinc-200 bg-white px-3 py-2 text-zinc-600 text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
 			: "flex items-center gap-2 text-zinc-600 text-xs dark:text-zinc-400";
-		const childAgeId = `${idPrefix}-child-age`;
 		const languageId = `${idPrefix}-app-language`;
 		const fluidEffectLabel = t(
 			isFluidEffectEnabled ? "nav.disableFluidEffect" : "nav.enableFluidEffect",
@@ -177,24 +154,10 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 						</div>
 					</div>
 				)}
-				<label className={fieldClassName} htmlFor={childAgeId}>
+				<span className={fieldClassName}>
 					<UserCheck className="size-4" aria-hidden="true" />
-					<span>{t("nav.age")}</span>
-					<Select
-						aria-label={t("nav.childAge")}
-						className={
-							isMobile ? "h-9 w-32 px-2 text-xs" : "h-8 w-24 px-2 text-xs"
-						}
-						disabled={isLearningPage}
-						id={childAgeId}
-						onValueChange={(value) => changeChildAge(Number(value))}
-						options={childAgeOptions.map((age) => ({
-							label: t("nav.ageOption", { age }),
-							value: String(age),
-						}))}
-						value={String(childAgeOverride ?? childAge)}
-					/>
-				</label>
+					{t("nav.ageOption", { age: DEMO_CHILD_AGE })}
+				</span>
 				<label className={fieldClassName} htmlFor={languageId}>
 					<span className="flex items-center gap-2">
 						<Languages className="size-4" aria-hidden="true" />
@@ -290,7 +253,7 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 
 								<div className="flex items-center gap-2 md:hidden">
 									<MuzaAssistant
-										age={childAgeOverride}
+										age={DEMO_CHILD_AGE}
 										trigger={
 											<Button
 												aria-label={muzaCopy.title}
@@ -343,7 +306,7 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 				</main>
 				{!isLearningLesson && (
 					<div className="hidden md:block">
-						<MuzaAssistant age={childAgeOverride} />
+						<MuzaAssistant age={DEMO_CHILD_AGE} />
 					</div>
 				)}
 			</div>

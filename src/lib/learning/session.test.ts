@@ -190,6 +190,41 @@ describe("learning session boundaries", () => {
 });
 
 describe("learning progress recovery", () => {
+	it.each([
+		1, 2,
+	])("restores a follow-up lesson with version %s and its checked answer", (version) => {
+		const followUp = getMathCourse("en", version).publishedLessons[1];
+		const followUpKey = sessionKey(followUp.id, "lesson");
+		const session = createLearningSession(
+			followUp,
+			"lesson",
+			`lesson-v${version}`,
+			now,
+		);
+		let progress = learningReducer(emptyLearningProgress(), {
+			type: "start",
+			session,
+		});
+		progress = learningReducer(progress, {
+			type: "next",
+			key: followUpKey,
+			now,
+		});
+		const question = followUp.exercises[0].question;
+		progress = learningReducer(progress, {
+			type: "answer",
+			key: followUpKey,
+			now,
+			result: {
+				questionId: question.id,
+				isCorrect: true,
+				value: version === 1 ? "2" : "270",
+			},
+		});
+		expect(progress?.attempts).toHaveLength(1);
+		expect(parseLearningProgress(JSON.stringify(progress))).toEqual(progress);
+	});
+
 	it("restores the same step and checked answer without replaying it", () => {
 		let progress = start();
 		progress = learningReducer(progress, {
