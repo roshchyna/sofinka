@@ -77,9 +77,10 @@ export function learningReducer(
 	}
 	const session = progress.sessions[action.key];
 	if (!session || session.status !== "active") return progress;
-	const lesson = getMathCourse("en").publishedLessons.find(
-		(item) => item.id === session.lessonId,
-	);
+	const lesson = getMathCourse(
+		"en",
+		session.lessonVersion,
+	).publishedLessons.find((item) => item.id === session.lessonId);
 	if (!lesson) return progress;
 	const exercise = getLearningExercise(lesson, session.currentStepId);
 	const attemptId = `${session.id}:${session.currentStepId}`;

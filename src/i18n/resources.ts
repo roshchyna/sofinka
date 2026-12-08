@@ -2,14 +2,12 @@ export const resources = {
 	en: {
 		translation: {
 			nav: {
-				learn: "Learn (Demo 8 age)",
-				quiz: "Quiz",
+				learn: "Learn",
+				quiz: "Quiz · age 8",
 				constructor: "Constructor",
 				menu: "Menu",
 				openMenu: "Open menu",
 				preferences: "Preferences",
-				age: "Age",
-				childAge: "Child age",
 				ageOption: "{{age}} years",
 				language: "Language",
 				selectLanguage: "Select language",
@@ -38,6 +36,9 @@ export const resources = {
 				error: "The audio couldn’t play. Try again.",
 			},
 			home: {
+				firstLessonGoal:
+					"Learn to split numbers into tens and ones: 34 = 30 + 4.",
+				startFirstLesson: "Start the first lesson",
 				questionEyebrow: "Question {{number}}",
 				mascotAria: "Muza companion",
 				mascotInteract: "Say hello to Muza",
@@ -81,7 +82,7 @@ export const resources = {
 				age: "Age",
 				count: "Count",
 				type: "Question type",
-				defaultTopic: "Animals",
+				defaultTopic: "Grade 3 math: addition and subtraction within 1,000",
 				error: "Could not generate questions.",
 				emptyError: "AI did not return questions.",
 				success: "AI questions added.",
@@ -142,6 +143,7 @@ export const resources = {
 				textInputPlaceholder: "Type an answer",
 				imageMissing: "No image",
 				optionCorrect: "Correct option.",
+				explanation: "How it works",
 				optionIncorrect: "Incorrect option.",
 				optionSelected: "Selected option.",
 				moveItemUp: "Move {{item}} up",
@@ -179,14 +181,12 @@ export const resources = {
 	ua: {
 		translation: {
 			nav: {
-				learn: "Навчання (Демо 8 рокiв)",
-				quiz: "Тести",
+				learn: "Навчання",
+				quiz: "Тести · 8 років",
 				constructor: "Конструктор",
 				menu: "Меню",
 				openMenu: "Відкрити меню",
 				preferences: "Налаштування",
-				age: "Вік",
-				childAge: "Вік дитини",
 				ageOption: "{{age}} років",
 				language: "Мова",
 				selectLanguage: "Вибрати мову",
@@ -215,6 +215,9 @@ export const resources = {
 				error: "Не вдалося відтворити аудіо. Спробуй ще раз.",
 			},
 			home: {
+				firstLessonGoal:
+					"Навчимося розкладати числа на десятки й одиниці: 34 = 30 + 4.",
+				startFirstLesson: "Почати перший урок",
 				questionEyebrow: "Запитання {{number}}",
 				mascotAria: "Помічниця Муза",
 				mascotInteract: "Привітатися з Музою",
@@ -257,7 +260,8 @@ export const resources = {
 				age: "Вік",
 				count: "Кількість",
 				type: "Тип запитання",
-				defaultTopic: "Тварини",
+				defaultTopic:
+					"Математика, 3 клас: додавання й віднімання в межах 1 000",
 				error: "Не вдалося згенерувати запитання.",
 				emptyError: "AI не повернув запитання.",
 				success: "AI-запитання додано.",
@@ -318,6 +322,7 @@ export const resources = {
 				textInputPlaceholder: "Напиши відповідь",
 				imageMissing: "Немає картинки",
 				optionCorrect: "Правильний варіант.",
+				explanation: "Як це працює",
 				optionIncorrect: "Неправильний варіант.",
 				optionSelected: "Вибраний варіант.",
 				moveItemUp: "Перемістити {{item}} вгору",
@@ -355,14 +360,12 @@ export const resources = {
 	ru: {
 		translation: {
 			nav: {
-				learn: "Учиться (Демо 8 лет)",
-				quiz: "Тесты",
+				learn: "Учиться",
+				quiz: "Тесты · 8 лет",
 				constructor: "Конструктор",
 				menu: "Меню",
 				openMenu: "Открыть меню",
 				preferences: "Настройки",
-				age: "Возраст",
-				childAge: "Возраст ребёнка",
 				ageOption: "{{age}} лет",
 				language: "Язык",
 				selectLanguage: "Выбрать язык",
@@ -391,6 +394,9 @@ export const resources = {
 				error: "Не удалось воспроизвести аудио. Попробуй ещё раз.",
 			},
 			home: {
+				firstLessonGoal:
+					"Научимся раскладывать числа на десятки и единицы: 34 = 30 + 4.",
+				startFirstLesson: "Начать первый урок",
 				questionEyebrow: "Вопрос {{number}}",
 				mascotAria: "Помощница Муза",
 				mascotInteract: "Поздороваться с Музой",
@@ -433,7 +439,8 @@ export const resources = {
 				age: "Возраст",
 				count: "Количество",
 				type: "Тип вопроса",
-				defaultTopic: "Животные",
+				defaultTopic:
+					"Математика, 3 класс: сложение и вычитание в пределах 1 000",
 				error: "Не удалось сгенерировать вопросы.",
 				emptyError: "AI не вернул вопросы.",
 				success: "AI-вопросы добавлены.",
@@ -494,6 +501,7 @@ export const resources = {
 				textInputPlaceholder: "Напиши ответ",
 				imageMissing: "Нет картинки",
 				optionCorrect: "Правильный вариант.",
+				explanation: "Как это работает",
 				optionIncorrect: "Неправильный вариант.",
 				optionSelected: "Выбранный вариант.",
 				moveItemUp: "Переместить {{item}} вверх",

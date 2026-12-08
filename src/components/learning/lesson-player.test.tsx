@@ -377,7 +377,7 @@ describe("learning lesson interaction", () => {
 		expect(screen.getByText(learningCopy.en.correct)).toBeDefined();
 	});
 
-	it("shows the six-lesson outline and resumes an unfinished lesson", async () => {
+	it("shows all six available lessons and resumes an unfinished lesson", async () => {
 		const router = await renderLesson();
 		begin();
 		await act(async () => {
@@ -392,7 +392,10 @@ describe("learning lesson interaction", () => {
 				level: 1,
 			}),
 		).toBeDefined();
-		expect(screen.getAllByText(learningCopy.en.comingSoon)).toHaveLength(5);
+		expect(screen.queryByText(learningCopy.en.comingSoon)).toBeNull();
+		expect(
+			screen.getAllByRole("link", { name: learningCopy.en.start }),
+		).toHaveLength(5);
 		expect(
 			screen.getAllByRole("link", { name: learningCopy.en.resume }).length,
 		).toBeGreaterThan(0);

@@ -156,13 +156,17 @@ export function LearningLessonPlayer({
 	mode: SessionMode;
 }) {
 	const course = getMathCourse(language);
-	const lesson = getLearningLesson(course, lessonId);
 	const copy = learningCopy[language];
 	const navigate = useNavigate();
 	const { progress, dispatch, storageStatus } = useLearningProgress();
 	const heading = useRef<HTMLDivElement>(null);
 	const key = sessionKey(lessonId, mode);
 	const session = progress?.sessions[key];
+	const currentLesson = getLearningLesson(course, lessonId);
+	const lesson =
+		session?.lessonVersion === 1 && currentLesson?.version !== 1
+			? getLearningLesson(getMathCourse(language, 1), lessonId)
+			: currentLesson;
 	const attempt = progress?.attempts.find(
 		(item) => item.id === `${session?.id}:${session?.currentStepId}`,
 	);
@@ -176,13 +180,13 @@ export function LearningLessonPlayer({
 	if (!lesson) return <p>{copy.unavailable}</p>;
 
 	function start(nextMode: SessionMode = mode) {
-		if (!lesson || !progress) return;
+		if (!currentLesson || !progress) return;
 		const nextSession = createLearningSession(
-			lesson,
+			currentLesson,
 			nextMode,
 			crypto.randomUUID(),
 			Date.now(),
-			progress.reviews[lesson.skillId]?.count ?? 0,
+			progress.reviews[currentLesson.skillId]?.count ?? 0,
 		);
 		dispatch({ type: "start", session: nextSession });
 		if (nextMode !== mode)

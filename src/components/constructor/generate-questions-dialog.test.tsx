@@ -46,7 +46,7 @@ describe("GenerateQuestionsDialog", () => {
 
 		await i18n.changeLanguage("ua");
 		window.localStorage.clear();
-		window.localStorage.setItem("sofinka.childAge", "8");
+		window.localStorage.setItem("sofinka.childAge", "5");
 		vi.stubGlobal(
 			"fetch",
 			vi.fn(async () => ({

@@ -14,7 +14,7 @@ describe("child age storage", () => {
 	});
 
 	it("returns the default child age when storage is empty", () => {
-		expect(getChildAge()).toBe(7);
+		expect(getChildAge()).toBe(8);
 	});
 
 	it("returns a saved allowed child age", () => {
@@ -26,7 +26,7 @@ describe("child age storage", () => {
 	it("ignores unsupported child ages", () => {
 		window.localStorage.setItem("sofinka.childAge", "99");
 
-		expect(getChildAge()).toBe(7);
+		expect(getChildAge()).toBe(8);
 	});
 
 	it("saves age and dispatches the changed event", () => {

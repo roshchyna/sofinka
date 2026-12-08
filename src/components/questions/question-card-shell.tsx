@@ -73,6 +73,21 @@ export function QuestionCardShell({
 
 			<CardContent>{children}</CardContent>
 
+			{!lessonLayout && question.explanation && (
+				<div aria-live="polite">
+					{isSubmitted && (
+						<CardContent className="grid gap-1">
+							<p className="font-semibold text-sm">
+								{t("questionCard.explanation")}
+							</p>
+							<p className="break-words leading-relaxed">
+								{question.explanation}
+							</p>
+						</CardContent>
+					)}
+				</div>
+			)}
+
 			<CardFooter
 				className={
 					lessonLayout

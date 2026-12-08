@@ -6,6 +6,7 @@ export interface QuestionBase {
 	eyebrow?: string;
 	title: string;
 	description?: string;
+	explanation?: string;
 }
 
 export interface ChoiceOption {

@@ -49,13 +49,20 @@ export const SingleChoice: Story = {};
 export const CorrectSubmission: Story = {
 	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
-		await userEvent.click(canvas.getByRole("radio", { name: "4" }));
+		const explanation = i18n.t("questionCard.explanation");
+		await expect(canvas.queryByText(explanation)).not.toBeInTheDocument();
+		await userEvent.click(canvas.getByRole("radio", { name: "425" }));
 		await userEvent.click(
 			canvas.getByRole("button", { name: i18n.t("common.check") }),
 		);
 		await expect(args.onAnswer).toHaveBeenCalledWith(
 			expect.objectContaining({ isCorrect: true }),
 		);
+		await expect(canvas.getByText(explanation)).toBeVisible();
+		await userEvent.click(
+			canvas.getByRole("button", { name: i18n.t("common.tryAgain") }),
+		);
+		await expect(canvas.queryByText(explanation)).not.toBeInTheDocument();
 	},
 };
 export const MultipleChoice: Story = { args: { type: "multiple-choice" } };

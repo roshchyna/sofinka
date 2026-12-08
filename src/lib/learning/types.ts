@@ -18,7 +18,10 @@ export interface LearningLesson {
 	skillId: string;
 	title: string;
 	goal: string;
-	example: { id: string; tens: number; ones: number; explanation: string };
+	example: { id: string; explanation: string } & (
+		| { tens: number; ones: number }
+		| { steps: readonly string[] }
+	);
 	exercises: readonly LearningExercise[];
 	reviewExercises: readonly LearningExercise[];
 }
