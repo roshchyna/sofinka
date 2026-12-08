@@ -7,7 +7,6 @@ import {
 	type Question,
 } from "@/components/questions/question-types";
 import i18n from "@/i18n";
-import { normalizeImageSource } from "@/lib/image-source";
 
 export type QuestionType = Question["type"];
 
@@ -44,14 +43,6 @@ export interface DraftTextAnswer {
 	value: string;
 }
 
-export interface DraftImageOption {
-	id: string;
-	label: string;
-	imageSrc: string;
-	imageAlt: string;
-	isCorrect: boolean;
-}
-
 export interface DraftOddOption {
 	id: string;
 	label: string;
@@ -71,7 +62,6 @@ export interface QuestionDraft {
 	sortingItems: DraftSortingItem[];
 	textAnswers: DraftTextAnswer[];
 	textPlaceholder: string;
-	imageOptions: DraftImageOption[];
 	oddOptions: DraftOddOption[];
 }
 
@@ -100,7 +90,6 @@ export const questionTypeOptions: { labelKey: string; value: QuestionType }[] =
 		{ labelKey: "questionTypes.ordering", value: "ordering" },
 		{ labelKey: "questionTypes.sorting", value: "sorting" },
 		{ labelKey: "questionTypes.text-input", value: "text-input" },
-		{ labelKey: "questionTypes.image-choice", value: "image-choice" },
 		{ labelKey: "questionTypes.odd-one-out", value: "odd-one-out" },
 	];
 
@@ -194,22 +183,6 @@ export function createEmptyDraft(
 		],
 		textAnswers: [{ id: "answer-1", value: t("draft.defaults.kitten") }],
 		textPlaceholder: t("draft.defaults.kittenPlaceholder"),
-		imageOptions: [
-			{
-				id: "image-1",
-				label: t("draft.defaults.circle"),
-				imageSrc: "/quiz/circle.svg",
-				imageAlt: t("draft.defaults.circleAlt"),
-				isCorrect: true,
-			},
-			{
-				id: "image-2",
-				label: t("draft.defaults.square"),
-				imageSrc: "/quiz/square.svg",
-				imageAlt: t("draft.defaults.squareAlt"),
-				isCorrect: false,
-			},
-		],
 		oddOptions: [
 			{ id: "odd-1", label: t("draft.defaults.apple"), isCorrect: false },
 			{ id: "odd-2", label: t("draft.defaults.banana"), isCorrect: false },
@@ -313,20 +286,6 @@ export function toQuestion(draft: QuestionDraft, id: number): Question | null {
 					.filter(Boolean),
 				placeholder: draft.textPlaceholder.trim() || undefined,
 			};
-		case "image-choice":
-			return {
-				...base,
-				type: "image-choice",
-				options: draft.imageOptions
-					.filter((option) => option.label.trim() || option.imageSrc.trim())
-					.map((option, index) => ({
-						id: option.id || makeId("image", index),
-						label: option.label.trim(),
-						imageSrc: normalizeImageSource(option.imageSrc),
-						imageAlt: option.imageAlt.trim() || option.label.trim(),
-						isCorrect: option.isCorrect,
-					})),
-			};
 		case "odd-one-out":
 			return {
 				...base,
@@ -385,14 +344,6 @@ export function toDraft(question: Question): QuestionDraft {
 					value,
 				})),
 				textPlaceholder: question.placeholder ?? "",
-			};
-		case "image-choice":
-			return {
-				...base,
-				imageOptions: question.options.map((option) => ({
-					...option,
-					imageSrc: normalizeImageSource(option.imageSrc),
-				})),
 			};
 		case "odd-one-out":
 			return {

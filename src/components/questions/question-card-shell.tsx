@@ -47,23 +47,16 @@ export function QuestionCardShell({
 		<Card
 			aria-describedby={question.description ? descriptionId : undefined}
 			aria-labelledby={titleId}
-			className={cn(
-				"w-full max-w-2xl overflow-hidden",
-				theme.card,
-				lessonLayout && "rounded-2xl",
-			)}
+			className={cn("w-full max-w-2xl overflow-hidden", theme.card)}
 			role="group"
 		>
-			<CardHeader className={lessonLayout ? "gap-3 pb-2" : theme.header}>
+			<CardHeader className={theme.header}>
 				{question.eyebrow && (
 					<p className={cn("font-medium text-sm", theme.eyebrow)}>
 						{question.eyebrow}
 					</p>
 				)}
-				<CardTitle id={titleId} className={lessonLayout && "leading-tight"}>
-					{question.title}
-				</CardTitle>
-				{lessonLayout?.narration}
+				<CardTitle id={titleId}>{question.title}</CardTitle>
 				{question.description && (
 					<CardDescription id={descriptionId}>
 						{question.description}
@@ -91,7 +84,7 @@ export function QuestionCardShell({
 			<CardFooter
 				className={
 					lessonLayout
-						? "flex-col items-stretch gap-0"
+						? "flex-col items-stretch"
 						: "flex-col items-stretch sm:flex-row sm:items-center sm:justify-between"
 				}
 			>
@@ -103,14 +96,23 @@ export function QuestionCardShell({
 						</Button>
 					)
 				) : (
-					<Button
-						className={lessonLayout && "sm:min-w-44 sm:self-end"}
-						disabled={!canSubmit}
-						onClick={onSubmit}
-						size={lessonLayout ? "2xl" : undefined}
+					<div
+						className={cn(
+							"flex",
+							lessonLayout?.narration && "items-center justify-between gap-3",
+						)}
 					>
-						{t("common.check")}
-					</Button>
+						<Button
+							className={
+								lessonLayout?.narration ? "shrink-0" : "w-full sm:w-auto"
+							}
+							disabled={!canSubmit}
+							onClick={onSubmit}
+						>
+							{t("common.check")}
+						</Button>
+						{lessonLayout?.narration}
+					</div>
 				)}
 			</CardFooter>
 		</Card>

@@ -37,7 +37,6 @@ export function SingleChoiceQuestionCard({
 			>
 				{question.options.map((option) => (
 					<AnswerOptionButton
-						className={lessonLayout && "min-h-14"}
 						isCorrect={option.isCorrect}
 						isSelected={answer.isSelected(option.id)}
 						isSubmitted={answer.isSubmitted}

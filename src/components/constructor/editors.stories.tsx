@@ -6,7 +6,6 @@ import { toLanguage } from "@/i18n/languages";
 import { Input } from "@/ui/input";
 import { ChoiceOptionsEditor } from "./choice-options-editor";
 import { FieldLabel } from "./field-label";
-import { ImageChoiceEditor } from "./image-choice-editor";
 import { MatchingEditor } from "./matching-editor";
 import { OddOneOutEditor } from "./odd-one-out-editor";
 import { OrderingEditor } from "./ordering-editor";
@@ -32,7 +31,6 @@ const editors: Record<QuestionType, ComponentType<DraftEditorProps>> = {
 	ordering: OrderingEditor,
 	sorting: SortingEditor,
 	"text-input": TextInputEditor,
-	"image-choice": ImageChoiceEditor,
 	"odd-one-out": OddOneOutEditor,
 };
 
@@ -66,7 +64,6 @@ export const Matching: Story = { args: { type: "matching" } };
 export const Ordering: Story = { args: { type: "ordering" } };
 export const Sorting: Story = { args: { type: "sorting" } };
 export const TextInput: Story = { args: { type: "text-input" } };
-export const ImageChoice: Story = { args: { type: "image-choice" } };
 export const OddOneOut: Story = { args: { type: "odd-one-out" } };
 export const Label: Story = {
 	render: () => (

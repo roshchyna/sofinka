@@ -78,19 +78,6 @@ export interface TextInputQuestion extends QuestionBase {
 	placeholder?: string;
 }
 
-export interface ImageChoiceOption {
-	id: string;
-	label: string;
-	imageSrc: string;
-	imageAlt: string;
-	isCorrect: boolean;
-}
-
-export interface ImageChoiceQuestion extends QuestionBase {
-	type: "image-choice";
-	options: ImageChoiceOption[];
-}
-
 export interface OddOneOutOption {
 	id: string;
 	label: string;
@@ -111,7 +98,6 @@ export type Question =
 	| OrderingQuestion
 	| SortingQuestion
 	| TextInputQuestion
-	| ImageChoiceQuestion
 	| OddOneOutQuestion;
 
 export type QuestionAnswerValue = string | string[] | Record<string, string>;

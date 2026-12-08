@@ -12,7 +12,6 @@ import { toast } from "sonner";
 import { ChoiceOptionsEditor } from "@/components/constructor/choice-options-editor";
 import { FieldLabel } from "@/components/constructor/field-label";
 import { GenerateQuestionsDialog } from "@/components/constructor/generate-questions-dialog";
-import { ImageChoiceEditor } from "@/components/constructor/image-choice-editor";
 import { MatchingEditor } from "@/components/constructor/matching-editor";
 import { OddOneOutEditor } from "@/components/constructor/odd-one-out-editor";
 import { OrderingEditor } from "@/components/constructor/ordering-editor";
@@ -193,14 +192,6 @@ function QuestionTypeFields({
 					setDraft={setDraft}
 				/>
 			);
-		case "image-choice":
-			return (
-				<ImageChoiceEditor
-					draft={draft}
-					idPrefix={idPrefix}
-					setDraft={setDraft}
-				/>
-			);
 		case "odd-one-out":
 			return (
 				<OddOneOutEditor
@@ -231,6 +222,10 @@ function ConstructorPage() {
 	const [message, setMessage] = useState("");
 	const [manualDialogOpen, setManualDialogOpen] = useState(false);
 	const [showManualTitleError, setShowManualTitleError] = useState(false);
+
+	const visibleQuestions = questions.filter((question) =>
+		questionTypeOptions.some(({ value }) => value === question.type),
+	);
 
 	useEffect(() => {
 		setQuestions(getQuestions(language));
@@ -420,14 +415,16 @@ function ConstructorPage() {
 					<CardHeader>
 						<CardTitle>{t("constructor.savedTitle")}</CardTitle>
 						<CardDescription>
-							{t("constructor.savedDescription", { count: questions.length })}
+							{t("constructor.savedDescription", {
+								count: visibleQuestions.length,
+							})}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="grid gap-3">
 						<output className="text-sm text-zinc-500 empty:hidden dark:text-zinc-400">
 							{message}
 						</output>
-						{questions.map((question, index) => {
+						{visibleQuestions.map((question, index) => {
 							const isEditing = editingQuestionId === question.id;
 
 							return (

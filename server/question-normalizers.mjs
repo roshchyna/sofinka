@@ -29,13 +29,6 @@ function normalizeQuestion(question, index, request) {
 		};
 	}
 
-	if (request.type === "image-choice") {
-		return {
-			...base,
-			options: normalizeImageOptions(question, request.topic, request.language),
-		};
-	}
-
 	if (request.type === "sorting") {
 		return { ...base, ...normalizeSortingQuestion(question, request) };
 	}
@@ -218,76 +211,13 @@ function normalizeChoiceOptions(question, topic, language = "ru") {
 	return safeOptions;
 }
 
-function normalizeImageOptions(question, topic, language = "ru") {
-	const text = getLanguageConfig(language);
-	const options = (Array.isArray(question?.options) ? question.options : []).map(
-		(option, index) => {
-			const label = stringOrFallback(
-				option?.label,
-				`${text.variant} ${index + 1}`,
-			);
-
-			return {
-				id: stringOrFallback(option?.id, `image-${index + 1}`),
-				label,
-				imageSrc: stringOrFallback(
-					option?.imageSrc ?? option?.svg,
-					createLabelSvg(label, index),
-				),
-				imageAlt: stringOrFallback(option?.imageAlt, label),
-				isCorrect: getGeneratedIsCorrect(option),
-			};
-		},
-	);
-	const safeOptions = options.length
-		? options
-		: [
-				{
-					id: "image-1",
-					label: topic || text.answer,
-					imageSrc: createLabelSvg(topic || text.answer, 0),
-					imageAlt: topic || text.answer,
-					isCorrect: true,
-				},
-				{
-					id: "image-2",
-					label: text.otherOption,
-					imageSrc: createLabelSvg(text.other, 1),
-					imageAlt: text.otherOption,
-					isCorrect: false,
-				},
-			];
-
-	if (!safeOptions.some((option) => option.isCorrect)) {
-		safeOptions[0].isCorrect = true;
-	}
-
-	return safeOptions;
-}
-
 function getGeneratedIsCorrect(option) {
 	if (typeof option?.isCorrect === "boolean") return option.isCorrect;
 	return option?.isOddOneOut === true;
-}
-
-function createLabelSvg(label, index) {
-	const colors = ["#60a5fa", "#34d399", "#fbbf24", "#f472b6"];
-	const color = colors[index % colors.length];
-	const safeLabel = escapeXml(label).slice(0, 18);
-
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="24" fill="${color}"/><circle cx="80" cy="58" r="28" fill="#ffffff" opacity="0.85"/><text x="80" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#111827">${safeLabel}</text></svg>`;
 }
 
 function stringOrFallback(value, fallback) {
 	if (typeof value !== "string") return fallback;
 	const trimmed = value.trim();
 	return trimmed || fallback;
-}
-
-function escapeXml(value) {
-	return String(value)
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;");
 }

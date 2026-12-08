@@ -97,9 +97,11 @@ describe("GenerateQuestionsDialog", () => {
 			ctrlKey: false,
 			pointerType: "mouse",
 		});
-		fireEvent.click(
-			await screen.findByRole("option", { name: "Знайди зайве" }),
-		);
+		const oddOneOut = await screen.findByRole("option", {
+			name: "Знайди зайве",
+		});
+		expect(screen.getAllByRole("option")).toHaveLength(8);
+		fireEvent.click(oddOneOut);
 		fireEvent.submit(screen.getByLabelText("Тема").closest("form") as Element);
 
 		await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(1));

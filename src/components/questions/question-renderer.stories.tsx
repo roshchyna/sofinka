@@ -15,7 +15,6 @@ const types = [
 	"ordering",
 	"sorting",
 	"text-input",
-	"image-choice",
 	"odd-one-out",
 ] satisfies Question["type"][];
 const meta = {
@@ -71,5 +70,4 @@ export const Matching: Story = { args: { type: "matching" } };
 export const Ordering: Story = { args: { type: "ordering" } };
 export const Sorting: Story = { args: { type: "sorting" } };
 export const TextInput: Story = { args: { type: "text-input" } };
-export const ImageChoice: Story = { args: { type: "image-choice" } };
 export const OddOneOut: Story = { args: { type: "odd-one-out" } };

@@ -95,7 +95,6 @@ export function MatchingQuestionCard({
 							<Button
 								className={cn(
 									"h-auto justify-start whitespace-normal px-4 py-4 text-left",
-									lessonLayout && "min-h-14",
 									isSelected && theme.selected,
 									showCorrect &&
 										"border-emerald-600 bg-emerald-50 text-emerald-950 hover:bg-emerald-50 dark:border-emerald-400 dark:bg-emerald-950 dark:text-emerald-50 dark:hover:bg-emerald-950",
@@ -149,7 +148,6 @@ export function MatchingQuestionCard({
 							<Button
 								className={cn(
 									"h-auto justify-start whitespace-normal px-4 py-4 text-left",
-									lessonLayout && "min-h-14",
 									isMatched &&
 										"border-zinc-300 bg-white/70 text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-400",
 									selectedLeftId && !isMatched && theme.selected,

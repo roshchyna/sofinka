@@ -1,22 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { HomeMascot } from "@/components/home-mascot";
 import { useMuzaAssistantContext } from "@/components/muza-assistant/context";
 import { QuestionRenderer } from "@/components/questions/question-renderer";
-import type { Question } from "@/components/questions/question-types";
 import { learningCopy } from "@/data/courses/learning-copy";
 import { FIRST_LESSON_ID, getMathCourse } from "@/data/courses/math-to-100";
-import { getDefaultQuestions } from "@/data/default-questions";
+import { getHomeQuestions } from "@/data/home-questions";
 import { toLanguage } from "@/i18n/languages";
 import { sessionKey } from "@/lib/learning/session";
 import { useLearningProgress } from "@/lib/learning/use-learning-session";
-import { getQuestions, QUESTIONS_CHANGED_EVENT } from "@/lib/questions-storage";
+import { useChildAge } from "@/lib/use-child-age";
 import { Button } from "@/ui/button";
 import { Card, CardDescription, CardTitle } from "@/ui/card";
-import { Loader } from "@/ui/loader";
 import { cn } from "@/utils/twMerge";
 
 export const Route = createFileRoute("/$language/")({
@@ -39,23 +36,9 @@ function HomePage() {
 	const isStarted =
 		progress?.sessions[sessionKey(lesson.id, "lesson")]?.status === "active";
 	const isFirstLesson = lesson.id === FIRST_LESSON_ID;
-	const [questions, setQuestions] = useState<Question[]>(() =>
-		getDefaultQuestions(language),
-	);
+	const age = useChildAge();
+	const questions = getHomeQuestions(language, age);
 	const { isOpen: isMuzaAssistantOpen } = useMuzaAssistantContext();
-
-	useEffect(() => {
-		const syncQuestions = () => setQuestions(getQuestions(language));
-
-		syncQuestions();
-		window.addEventListener(QUESTIONS_CHANGED_EVENT, syncQuestions);
-		window.addEventListener("storage", syncQuestions);
-
-		return () => {
-			window.removeEventListener(QUESTIONS_CHANGED_EVENT, syncQuestions);
-			window.removeEventListener("storage", syncQuestions);
-		};
-	}, [language]);
 
 	return (
 		<>
@@ -93,26 +76,23 @@ function HomePage() {
 				</Button>
 			</Card>
 
-			<section className="flex flex-1">
-				<div className="relative mx-auto w-full max-w-5xl columns-1 gap-6 md:columns-2">
-					{questions.length ? (
-						questions.map((question, index) => (
-							<div className="mb-6 break-inside-avoid" key={question.id}>
-								<QuestionRenderer
-									question={{
-										...question,
-										eyebrow: t("home.questionEyebrow", { number: index + 1 }),
-									}}
-								/>
-							</div>
-						))
-					) : (
-						<div className="absolute inset-0 flex items-center justify-center rounded-lg">
-							<Loader />
+			<div className="mx-auto w-full max-w-5xl flex-1">
+				<div className="columns-1 gap-6 md:columns-2">
+					{questions.map((question) => (
+						<div
+							className="mb-6 break-inside-avoid"
+							key={`${language}-${age}-${question.id}`}
+						>
+							<QuestionRenderer
+								question={{
+									...question,
+									eyebrow: t(`questionTypes.${question.type}`),
+								}}
+							/>
 						</div>
-					)}
+					))}
 				</div>
-			</section>
+			</div>
 
 			<div
 				className={cn(
