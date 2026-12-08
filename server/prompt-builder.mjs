@@ -22,32 +22,6 @@ export function buildPrompt({ age, count, language, topic, type }) {
 		"single-choice": answerOptionsSchema("single-choice"),
 		"multiple-choice": answerOptionsSchema("multiple-choice"),
 		"odd-one-out": answerOptionsSchema("odd-one-out"),
-		"image-choice": `{
-  "questions": [
-    {
-      "id": 1,
-      "type": "image-choice",
-      "title": "${text.question}",
-      "description": "${text.shortHint}",
-      "options": [
-        {
-          "id": "image-1",
-          "label": "${text.answer}",
-          "imageSrc": "<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 160 160\\"><circle cx=\\"80\\" cy=\\"80\\" r=\\"52\\" fill=\\"#60a5fa\\"/></svg>",
-          "imageAlt": "${text.imageDescription}",
-          "isCorrect": true
-        },
-        {
-          "id": "image-2",
-          "label": "${text.answer}",
-          "imageSrc": "<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 160 160\\"><rect x=\\"36\\" y=\\"36\\" width=\\"88\\" height=\\"88\\" fill=\\"#34d399\\"/></svg>",
-          "imageAlt": "${text.imageDescription}",
-          "isCorrect": false
-        }
-      ]
-    }
-  ]
-}`,
 		matching: `{
   "questions": [
     {
@@ -118,8 +92,6 @@ Output language: ${text.name}. All user-visible text fields must be in ${text.na
 Question type: "${type}".
 
 Return the type field strictly equal to "${type}" for every question.
-
-If the type is "image-choice", make 2-4 answer options. Return imageSrc for each option. imageSrc can be a full inline SVG string that starts with <svg and contains xmlns, viewBox, and simple shapes or textures. Do not return empty strings, markdown, HTML pages, external image links, or type "single-choice".
 
 If the type is "sorting", return categories and items. Each item must have id, label, and categoryId that matches one of the categories.
 

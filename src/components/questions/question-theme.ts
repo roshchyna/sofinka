@@ -56,13 +56,6 @@ export const questionThemes: Record<Question["type"], QuestionTheme> = {
 		selected:
 			"border-orange-600 bg-orange-50 dark:border-orange-400 dark:bg-orange-900",
 	},
-	"image-choice": {
-		card: "border-rose-200 bg-rose-50 dark:border-rose-900 dark:bg-rose-950",
-		header: "rounded-t-xl",
-		eyebrow: "text-rose-700 dark:text-rose-300",
-		selected:
-			"border-rose-600 bg-rose-50 dark:border-rose-400 dark:bg-rose-900",
-	},
 	"odd-one-out": {
 		card: "border-fuchsia-200 bg-fuchsia-50 dark:border-fuchsia-900 dark:bg-fuchsia-950",
 		header: "rounded-t-xl",

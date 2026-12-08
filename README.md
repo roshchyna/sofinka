@@ -40,7 +40,6 @@ Supported question types:
 - Ordering
 - Sorting
 - Text input
-- Image choice
 - Odd one out
 
 ## Architecture
@@ -185,7 +184,7 @@ Home and chat reuse this component. Chat drives `idle`, `thinking`, and `writing
 
 ## Storybook
 
-Run `pnpm storybook`, then open [localhost:6006](http://localhost:6006). The catalog covers UI primitives, all nine question types, editors, learning components, chat, and all eleven Muza states. Theme and language are in the toolbar; component parameters are in Controls. AI requests use local mock responses.
+Run `pnpm storybook`, then open [localhost:6006](http://localhost:6006). The catalog covers UI primitives, all eight question types, editors, learning components, chat, and all eleven Muza states. Theme and language are in the toolbar; component parameters are in Controls. AI requests use local mock responses.
 
 `pnpm build-storybook` exports `storybook-static/`. Stories are colocated as `*.stories.tsx`; `pnpm test` also checks that every story renders in jsdom.
 

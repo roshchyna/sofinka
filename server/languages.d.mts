@@ -4,9 +4,7 @@ export interface LanguageConfig {
 	answer: string;
 	concept: string;
 	description: string;
-	imageDescription: string;
 	mainTopic: string;
-	other: string;
 	otherOption: string;
 	question: string;
 	questionAbout: string;

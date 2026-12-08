@@ -11,7 +11,6 @@ const quizCopy = {
 			"Put the fractions in order from least to greatest.",
 			"Sort the statements into true and false.",
 			"A class has 6 boxes with 8 pencils in each. It gives away 13 pencils. How many are left?",
-			"Which figure is a quadrilateral?",
 			"Which expression gives a different result from the other three?",
 		],
 		explanations: [
@@ -22,14 +21,12 @@ const quizCopy = {
 			"1/8 < 3/8 < 5/8 < 7/8. The pieces are all eighths, so count how many pieces each fraction has.",
 			"3 × 8 = 24 and 42 ÷ 7 = 6 are true. The other results are 5 × 6 = 30 and 32 ÷ 4 = 8.",
 			"35 pencils. The six boxes hold 6 × 8 = 48 pencils. After giving away 13, 48 − 13 = 35 remain.",
-			"The square is a quadrilateral because it has four straight sides.",
 			"12 − 6 equals 6. The other three expressions all equal 8.",
 		],
 		all: "Choose all correct answers.",
 		match: "Choose a number, then select its rounded value.",
 		true: "True",
 		false: "False",
-		shapes: { circle: "Circle", triangle: "Triangle", square: "Square" },
 	},
 	ua: {
 		titles: [
@@ -40,7 +37,6 @@ const quizCopy = {
 			"Розташуй дроби від найменшого до найбільшого.",
 			"Розподіли твердження на правильні й неправильні.",
 			"У класі є 6 коробок по 8 олівців. Віддали 13 олівців. Скільки залишилося?",
-			"Яка фігура є чотирикутником?",
 			"Який вираз дає інший результат, ніж решта три?",
 		],
 		explanations: [
@@ -51,14 +47,12 @@ const quizCopy = {
 			"1/8 < 3/8 < 5/8 < 7/8. Усі частини — восьмі, тому порівнюємо їхню кількість.",
 			"3 × 8 = 24 і 42 ÷ 7 = 6 — правильні рівності. В інших прикладах 5 × 6 = 30, а 32 ÷ 4 = 8.",
 			"35 олівців. У шести коробках 6 × 8 = 48 олівців. Віддали 13, тому залишилося 48 − 13 = 35.",
-			"Квадрат — чотирикутник, бо має чотири прямі сторони.",
 			"12 − 6 дорівнює 6. Решта три вирази дорівнюють 8.",
 		],
 		all: "Обери всі правильні відповіді.",
 		match: "Обери число, а потім результат округлення.",
 		true: "Правильно",
 		false: "Неправильно",
-		shapes: { circle: "Круг", triangle: "Трикутник", square: "Квадрат" },
 	},
 	ru: {
 		titles: [
@@ -69,7 +63,6 @@ const quizCopy = {
 			"Расположи дроби от наименьшей к наибольшей.",
 			"Раздели утверждения на верные и неверные.",
 			"В классе есть 6 коробок по 8 карандашей. Отдали 13 карандашей. Сколько осталось?",
-			"Какая фигура является четырёхугольником?",
 			"Какое выражение даёт другой результат по сравнению с остальными тремя?",
 		],
 		explanations: [
@@ -80,14 +73,12 @@ const quizCopy = {
 			"1/8 < 3/8 < 5/8 < 7/8. Все доли — восьмые, поэтому сравниваем их количество.",
 			"3 × 8 = 24 и 42 ÷ 7 = 6 — верные равенства. В остальных примерах 5 × 6 = 30, а 32 ÷ 4 = 8.",
 			"35 карандашей. В шести коробках 6 × 8 = 48 карандашей. Отдали 13, поэтому осталось 48 − 13 = 35.",
-			"Квадрат — четырёхугольник, потому что у него четыре прямые стороны.",
 			"12 − 6 равно 6. Остальные три выражения равны 8.",
 		],
 		all: "Выбери все правильные ответы.",
 		match: "Выбери число, а затем результат округления.",
 		true: "Верно",
 		false: "Неверно",
-		shapes: { circle: "Круг", triangle: "Треугольник", square: "Квадрат" },
 	},
 };
 
@@ -160,21 +151,9 @@ function makeDefaultQuestions(language: Language): Question[] {
 			answers: ["35"],
 		},
 		{
-			id: 8,
-			type: "image-choice",
-			title: text.titles[7],
-			options: (["circle", "triangle", "square"] as const).map((id) => ({
-				id,
-				label: text.shapes[id],
-				imageSrc: `/quiz/${id}.svg`,
-				imageAlt: text.shapes[id],
-				isCorrect: id === "square",
-			})),
-		},
-		{
 			id: 9,
 			type: "odd-one-out",
-			title: text.titles[8],
+			title: text.titles[7],
 			options: [
 				{ id: "multiply", label: "2 × 4", isCorrect: false },
 				{ id: "add", label: "4 + 4", isCorrect: false },

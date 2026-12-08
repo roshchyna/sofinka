@@ -48,7 +48,7 @@ pnpm test:coverage            # Coverage; HTML report at coverage/index.html
 | Location | Purpose |
 | --- | --- |
 | `src/ui/` | Shared primitives: Button, Card, Input, Dialog, Select, and others. Reuse these first. |
-| `src/components/questions/` | Nine question types, the renderer, shared card shells, answer hooks, and Question types. |
+| `src/components/questions/` | Eight question types, the renderer, shared card shells, answer hooks, and Question types. |
 | `src/components/constructor/` | Question editors, draft models and conversions, and the AI generation dialog. |
 | `src/components/learning/` | Course overview, lesson player, worked example, summary, and persistence status UI. |
 | `src/components/muza-assistant/` | Chat UI, types, state, storage, and the API client in `api.ts`. |
@@ -89,7 +89,7 @@ pnpm test:coverage            # Coverage; HTML report at coverage/index.html
   Lesson progress is shared across languages in `sofinka.learning.v1`, for one learner in the current browser, without cross-device sync.
 - Preserve stable lesson/exercise IDs and storage compatibility. Format changes must account for existing saved data.
 - Progress stores submitted answers and hint usage. Never overwrite malformed saved data with an empty state.
-- The demo uses age 8 for the quiz, Muza, and the AI question generator. The six-lesson math course begins with a narrated place-value warm-up. Grade 3 follow-ups are in `src/data/courses/math-grade-3.ts`. Saved version 1 follow-up sessions still use their original questions in `math-to-100-follow-ups.ts`.
+- The home quiz shows eight interaction types with examples for ages 3–10 from `src/data/home-questions.ts`. The age selector next to the language selector saves the browser preference and defaults to age 8. Constructor question storage is separate from home examples. The six-lesson math course begins with a narrated place-value warm-up. Grade 3 follow-ups are in `src/data/courses/math-grade-3.ts`. Saved version 1 follow-up sessions still use their original questions in `math-to-100-follow-ups.ts`.
 - Code also runs on the server: guard access to `window`, `document`, storage, and browser APIs, or access them in effects.
 - Put shared server logic in `server/`; update the matching `.d.mts` when changing a `.mjs` module's interface.
 - Question generation responses go through `parseModelJson` and `normalizeGeneratedResponse`; do not pass raw model output to question cards.

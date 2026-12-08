@@ -30,6 +30,15 @@ it("opens manual creation in a dialog and closes it after saving", async () => {
 		},
 	);
 	await i18n.changeLanguage("en");
+	const oldQuestion = {
+		id: 42,
+		title: "Saved question from an older version",
+		type: "retired-format",
+	};
+	window.localStorage.setItem(
+		"sofinka.questions.en",
+		JSON.stringify([oldQuestion]),
+	);
 	const ConstructorPage = Route.options.component;
 	assert(ConstructorPage);
 	await ConstructorPage.preload?.();
@@ -39,6 +48,7 @@ it("opens manual creation in a dialog and closes it after saving", async () => {
 		</QueryClientProvider>,
 	);
 
+	expect(screen.queryByText(oldQuestion.title, { exact: false })).toBeNull();
 	const manualButton = screen.getByRole("button", {
 		name: "Create a question manually",
 	});
@@ -49,6 +59,12 @@ it("opens manual creation in a dialog and closes it after saving", async () => {
 		name: "Create a question manually",
 	});
 	const form = within(dialog);
+	fireEvent.keyDown(form.getByRole("combobox", { name: "Question type" }), {
+		key: "ArrowDown",
+	});
+	expect(screen.getAllByRole("option")).toHaveLength(8);
+	fireEvent.click(screen.getByRole("option", { name: "Single answer" }));
+
 	fireEvent.click(form.getByRole("button", { name: "Save" }));
 	expect(form.getByText("Add a question title.")).toBeTruthy();
 
@@ -69,5 +85,6 @@ it("opens manual creation in a dialog and closes it after saving", async () => {
 
 	expect(screen.queryByRole("dialog")).toBeNull();
 	expect(screen.getByText((text) => text.endsWith(title))).toBeTruthy();
+	expect(getQuestions("en")[0]).toEqual(oldQuestion);
 	expect(getQuestions("en").at(-1)?.title).toBe(title);
 });

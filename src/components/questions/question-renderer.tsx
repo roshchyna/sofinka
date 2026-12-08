@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { ImageChoiceQuestionCard } from "@/components/questions/image-choice-question-card";
 import { MatchingQuestionCard } from "@/components/questions/matching-question-card";
 import { MultipleChoiceQuestionCard } from "@/components/questions/multiple-choice-question-card";
 import { OddOneOutQuestionCard } from "@/components/questions/odd-one-out-question-card";
@@ -38,8 +37,6 @@ export function QuestionRenderer({
 			return <SortingQuestionCard question={question} {...interaction} />;
 		case "text-input":
 			return <TextInputQuestionCard question={question} {...interaction} />;
-		case "image-choice":
-			return <ImageChoiceQuestionCard question={question} {...interaction} />;
 		case "odd-one-out":
 			return <OddOneOutQuestionCard question={question} {...interaction} />;
 		default:

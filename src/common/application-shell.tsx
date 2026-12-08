@@ -18,10 +18,15 @@ import { getMuzaCopy } from "@/components/muza-assistant/copy";
 import { learningCopy } from "@/data/courses/learning-copy";
 import { MATH_COURSE_ID } from "@/data/courses/math-to-100";
 import { type Language, languageOptions, toLanguage } from "@/i18n/languages";
-import { DEMO_CHILD_AGE } from "@/lib/child-age-storage";
+import {
+	childAgeOptions,
+	DEMO_CHILD_AGE,
+	saveChildAge,
+} from "@/lib/child-age-storage";
 import { saveLanguage } from "@/lib/language-storage";
 import { getLocalizedPath } from "@/lib/localized-path";
 import { setTheme, updateTheme } from "@/lib/theme";
+import { useChildAge } from "@/lib/use-child-age";
 import { Button } from "@/ui/button";
 import {
 	Dialog,
@@ -50,6 +55,7 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 	const isLearningPage = pathSegments[1] === "learn";
 	const isLearningLesson = isLearningPage && pathSegments.length === 4;
 	const { i18n, t } = useTranslation();
+	const childAge = useChildAge();
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isFluidEffectEnabled, setIsFluidEffectEnabled] = useState(false);
 	const isTransitioning = useRouterState({
@@ -123,6 +129,7 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 		const fieldClassName = isMobile
 			? "flex items-center justify-between gap-3 rounded-md border border-zinc-200 bg-white px-3 py-2 text-zinc-600 text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
 			: "flex items-center gap-2 text-zinc-600 text-xs dark:text-zinc-400";
+		const childAgeId = `${idPrefix}-child-age`;
 		const languageId = `${idPrefix}-app-language`;
 		const fluidEffectLabel = t(
 			isFluidEffectEnabled ? "nav.disableFluidEffect" : "nav.enableFluidEffect",
@@ -154,10 +161,25 @@ export default function ApplicationShell({ children }: PropsWithChildren) {
 						</div>
 					</div>
 				)}
-				<span className={fieldClassName}>
-					<UserCheck className="size-4" aria-hidden="true" />
-					{t("nav.ageOption", { age: DEMO_CHILD_AGE })}
-				</span>
+				<label className={fieldClassName} htmlFor={childAgeId}>
+					<span className="flex items-center gap-2">
+						<UserCheck className="size-4" aria-hidden="true" />
+						<span>{t("nav.age")}</span>
+					</span>
+					<Select
+						aria-label={t("nav.childAge")}
+						className={
+							isMobile ? "h-9 w-32 px-2 text-xs" : "h-8 w-24 px-2 text-xs"
+						}
+						id={childAgeId}
+						onValueChange={(value) => saveChildAge(Number(value))}
+						options={childAgeOptions.map((age) => ({
+							label: t("nav.ageOption", { age }),
+							value: String(age),
+						}))}
+						value={String(childAge)}
+					/>
+				</label>
 				<label className={fieldClassName} htmlFor={languageId}>
 					<span className="flex items-center gap-2">
 						<Languages className="size-4" aria-hidden="true" />
