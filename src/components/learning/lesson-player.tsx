@@ -205,37 +205,49 @@ export function LearningLessonPlayer({
 	const hinted =
 		exercise !== undefined &&
 		(session?.hintedExerciseIds.includes(exercise.id) ?? false);
-	const narrationPrefix = exercise && getExerciseNarrationPrefix(exercise.id);
+	const isWarmUp = lesson.id === FIRST_LESSON_ID;
+	const hasReviewNarration = language === "en" || language === "ru";
+	const clipPrefix = `${lesson.id.replaceAll("-", "_")}_v${lesson.version}`;
 	let clips: NarrationClip[] | undefined;
-	if (lessonId === FIRST_LESSON_ID && progress) {
-		if (mode === "review") {
-			clips = [];
-		} else if (status === "completed") {
-			clips = [{ id: "lesson_final", label: "listen" }];
-		} else if (!session) {
-			clips = [{ id: "lesson_goal", label: "listen" }];
-		} else if (!exercise) {
-			clips = [{ id: "example_34_explanation", label: "listen" }];
-		} else if (narrationPrefix) {
+	if (progress && (isWarmUp || hasReviewNarration)) {
+		clips = [];
+		if (
+			exercise &&
+			(mode === "lesson" || hasReviewNarration) &&
+			status !== "completed"
+		) {
+			const prefix = getExerciseNarrationPrefix(exercise.id);
 			if (attempt) {
-				clips = [
-					{
+				if (isWarmUp) {
+					clips.push({
 						id: attempt.isCorrect ? "correct_feedback" : "incorrect_feedback",
 						label: "feedback",
-					},
-					{ id: `${narrationPrefix}_explanation`, label: "explanation" },
-				];
+					});
+				}
+				clips.push({ id: `${prefix}_explanation`, label: "explanation" });
 			} else {
-				clips = [{ id: `${narrationPrefix}_question`, label: "question" }];
-				if (hinted)
-					clips.push({ id: `${narrationPrefix}_hint`, label: "hint" });
+				clips.push({ id: `${prefix}_question`, label: "question" });
+				if (hinted) clips.push({ id: `${prefix}_hint`, label: "hint" });
 			}
+		} else if (mode === "lesson") {
+			const stage =
+				status === "completed" ? "final" : session ? "example" : "goal";
+			const warmUpClips = {
+				goal: "lesson_goal",
+				example: "example_34_explanation",
+				final: "lesson_final",
+			};
+			clips.push({
+				id: isWarmUp ? warmUpClips[stage] : `${clipPrefix}_${stage}`,
+				label: "listen",
+			});
 		}
 	}
 	const narration = clips && (
 		<LessonNarration
-			key={`${language}:${status ?? ""}:${currentStepId ?? "intro"}:${attemptId ?? ""}`}
+			key={`${lesson.id}:${lesson.version}:${language}:${mode}:${status ?? ""}:${currentStepId ?? "intro"}:${attemptId ?? ""}`}
 			language={language}
+			lessonId={lesson.id}
 			clips={clips}
 			featured={!session || status === "completed"}
 		/>

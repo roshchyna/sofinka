@@ -15,41 +15,30 @@ const exerciseNarrationPrefixes = {
 	"tens-and-ones/pencils-38": "pencils_38",
 } as const;
 
-type ExercisePrefix =
-	(typeof exerciseNarrationPrefixes)[keyof typeof exerciseNarrationPrefixes];
-
-export function getExerciseNarrationPrefix(
-	id: string,
-): ExercisePrefix | undefined {
+export function getExerciseNarrationPrefix(id: string) {
 	return Object.hasOwn(exerciseNarrationPrefixes, id)
 		? exerciseNarrationPrefixes[id as keyof typeof exerciseNarrationPrefixes]
-		: undefined;
+		: id.replaceAll(/[-/]/g, "_");
 }
 
-type ClipId =
-	| "lesson_goal"
-	| "example_34_explanation"
-	| "lesson_final"
-	| "correct_feedback"
-	| "incorrect_feedback"
-	| `${ExercisePrefix}_${"question" | "hint" | "explanation"}`;
-
 export type NarrationClip = {
-	id: ClipId;
+	id: string;
 	label: "listen" | "question" | "hint" | "feedback" | "explanation";
 };
 
 type Playback = {
-	id: ClipId;
+	id: string;
 	status: "loading" | "playing" | "error";
 };
 
 export function LessonNarration({
 	language,
+	lessonId,
 	clips,
 	featured = false,
 }: {
 	language: Language;
+	lessonId: string;
 	clips: readonly NarrationClip[];
 	featured?: boolean;
 }) {
@@ -68,7 +57,7 @@ export function LessonNarration({
 
 	useEffect(() => releaseAudio, [releaseAudio]);
 
-	function toggleClip(id: ClipId) {
+	function toggleClip(id: string) {
 		const wasActive = playback?.id === id && playback.status !== "error";
 		releaseAudio();
 		if (wasActive) {
@@ -96,7 +85,7 @@ export function LessonNarration({
 		audio.onpause = finish;
 		audio.onended = finish;
 		audio.onerror = fail;
-		audio.src = `/audio/tens_and_ones/${language}/${id}.mp3`;
+		audio.src = `/audio/grade-3/${lessonId}/${language}/${id}.mp3`;
 		setPlayback({ id, status: "loading" });
 		void audio.play().catch(fail);
 	}

@@ -100,7 +100,7 @@ pnpm test:coverage            # Coverage; HTML report at coverage/index.html
 - There is no shared design-token file yet. Shared button variants are in `src/ui/button.tsx`; question palettes are in `question-theme.ts`.
 - Extend existing primitive variants rather than duplicating Button/Card or introducing unrelated palettes.
 - Muza uses `MuzaMascot` with explicit `state` props. Keep chat `writing` separate from audio `speaking`; the latter only animates the mouth and does not generate speech. Respect reduced motion in mascot animations.
-- The first lesson uses `LessonNarration` for on-demand playback of fixed clips in `public/audio/tens_and_ones/<language>/`. Filenames match clip IDs. Narration covers the introduction, worked example, six main exercises, and lesson summary in `en`, `ua`, and `ru`.
+- `LessonNarration` plays fixed clips from `public/audio/grade-3/<lesson-id>/<language>/<clip-id>.mp3`. The warm-up has main lesson clips in `en`, `ua`, and `ru`, and review exercise clips in `en` and `ru`. Follow-up lessons have English and Russian narration for both current and saved version 1 sessions, including review exercises. Keep version-specific clips paired with the lesson version.
 - Do not add static inline styles or arbitrary hex colors/pixel spacing to new UI; use utilities and shared variants.
   Inline styles for computed values, such as background image URLs, are already used and are acceptable.
 - Check light and dark themes; the `dark` variant is defined in `src/styles.css`.
