@@ -28,6 +28,7 @@ export function WorkedExample({
 			<Card className="rounded-2xl border-pink-200 dark:border-pink-900/60">
 				<CardHeader>
 					<CardTitle>{copy.workedExample}</CardTitle>
+					{narration}
 				</CardHeader>
 				<CardContent className="grid gap-4">
 					<p className="leading-relaxed">{example.explanation}</p>

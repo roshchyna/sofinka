@@ -53,7 +53,10 @@ function TestCourseOverview() {
 	return <CourseOverview language={toLanguage(params.language)} />;
 }
 
-async function renderLesson(language: Language = "en") {
+async function renderLesson(
+	language: Language = "en",
+	lessonId = FIRST_LESSON_ID,
+) {
 	await i18n.changeLanguage(language);
 	const root = createRootRoute();
 	const overview = createRoute({
@@ -78,15 +81,15 @@ async function renderLesson(language: Language = "en") {
 	const router = createRouter({
 		routeTree: root.addChildren([overview, lesson]),
 		history: createMemoryHistory({
-			initialEntries: [
-				`/${language}/learn/${MATH_COURSE_ID}/${FIRST_LESSON_ID}`,
-			],
+			initialEntries: [`/${language}/learn/${MATH_COURSE_ID}/${lessonId}`],
 		}),
 		defaultPendingMinMs: 0,
 	});
 	render(<RouterProvider router={router} />);
 	await screen.findByRole("heading", {
-		name: getMathCourse(language).publishedLessons[0].title,
+		name: getMathCourse(language).publishedLessons.find(
+			({ id }) => id === lessonId,
+		)?.title,
 		level: 1,
 	});
 	return router;
@@ -164,7 +167,7 @@ describe("learning lesson interaction", () => {
 		expect(played).toHaveLength(0);
 		fireEvent.click(screen.getByRole("button", { name: "Послухати" }));
 		expect(played[0].getAttribute("src")).toBe(
-			"/audio/tens_and_ones/ua/lesson_goal.mp3",
+			"/audio/grade-3/tens-and-ones/ua/lesson_goal.mp3",
 		);
 		expect(mascot().querySelector('[data-state="speaking"]')).toBeNull();
 		fireEvent.playing(played[0]);
@@ -245,7 +248,7 @@ describe("learning lesson interaction", () => {
 		const playClip = (label: string, id: string) => {
 			fireEvent.click(screen.getByRole("button", { name: label }));
 			expect(played.at(-1)?.getAttribute("src")).toBe(
-				`/audio/tens_and_ones/${language}/${id}.mp3`,
+				`/audio/grade-3/tens-and-ones/${language}/${id}.mp3`,
 			);
 		};
 		begin(language);
@@ -288,6 +291,55 @@ describe("learning lesson interaction", () => {
 		fireEvent.click(screen.getByRole("button", { name: copy.review }));
 		expect(await screen.findByRole("radio", { name: "40 + 7" })).toBeDefined();
 		expect(screen.getByLabelText(t("home.mascotAria"))).toBeDefined();
+	});
+
+	it.each(
+		(["en", "ru"] as const).flatMap((language) =>
+			getMathCourse(language)
+				.publishedLessons.slice(1)
+				.map((lesson) => ({ language, lesson })),
+		),
+	)("plays $language narration through the summary for $lesson.id", async ({
+		language,
+		lesson,
+	}) => {
+		const play = vi
+			.spyOn(HTMLMediaElement.prototype, "play")
+			.mockResolvedValue(undefined);
+		vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
+		await renderLesson(language, lesson.id);
+		const t = i18n.getFixedT(language);
+		const copy = learningCopy[language];
+		const prefix = lesson.id.replaceAll("-", "_");
+		const playClip = (label: string, clip: string) => {
+			fireEvent.click(screen.getByRole("button", { name: t(label) }));
+			const audio = play.mock.contexts.at(-1) as HTMLMediaElement;
+			expect(audio.getAttribute("src")).toBe(
+				`/audio/grade-3/${lesson.id}/${language}/${prefix}_${clip}.mp3`,
+			);
+		};
+		playClip("lessonNarration.listen", "v2_goal");
+		fireEvent.click(screen.getByRole("button", { name: copy.start }));
+		playClip("lessonNarration.listen", "v2_example");
+		fireEvent.click(screen.getByRole("button", { name: copy.next }));
+		for (const [index, exercise] of lesson.exercises.entries()) {
+			const clip = `grade_3_exercise_${index + 1}`;
+			playClip("lessonNarration.question", `${clip}_question`);
+			fireEvent.click(screen.getByRole("button", { name: copy.hint }));
+			playClip("lessonNarration.hint", `${clip}_hint`);
+			answerCorrectly(exercise.question);
+			playClip("lessonNarration.explanation", `${clip}_explanation`);
+			fireEvent.click(
+				screen.getByRole("button", {
+					name: index === lesson.exercises.length - 1 ? copy.finish : copy.next,
+				}),
+			);
+		}
+		playClip("lessonNarration.listen", "v2_final");
+		fireEvent.click(screen.getByRole("button", { name: copy.review }));
+		await screen.findByRole("button", { name: t("lessonNarration.question") });
+		playClip("lessonNarration.question", "grade_3_exercise_4_question");
 	});
 
 	it("restores checked feedback and the following question without another reward", async () => {
