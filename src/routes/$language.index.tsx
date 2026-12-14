@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { HomeMascot } from "@/components/home-mascot";
+import { HomeSnowflakes } from "@/components/home-snowflakes";
 import { useMuzaAssistantContext } from "@/components/muza-assistant/context";
 import { QuestionRenderer } from "@/components/questions/question-renderer";
 import { learningCopy } from "@/data/courses/learning-copy";
@@ -12,6 +13,7 @@ import { toLanguage } from "@/i18n/languages";
 import { sessionKey } from "@/lib/learning/session";
 import { useLearningProgress } from "@/lib/learning/use-learning-session";
 import { useChildAge } from "@/lib/use-child-age";
+import { useSeasonalDecoration } from "@/lib/use-seasonal-decoration";
 import { Button } from "@/ui/button";
 import { Card, CardDescription, CardTitle } from "@/ui/card";
 import { cn } from "@/utils/twMerge";
@@ -39,9 +41,14 @@ function HomePage() {
 	const age = useChildAge();
 	const questions = getHomeQuestions(language, age);
 	const { isOpen: isMuzaAssistantOpen } = useMuzaAssistantContext();
+	const decoration = useSeasonalDecoration();
+	const mascotPointerEvents = isMuzaAssistantOpen
+		? "pointer-events-none"
+		: "pointer-events-auto";
 
 	return (
 		<>
+			{decoration?.snowflakes && <HomeSnowflakes />}
 			<Card className="mx-auto mb-6 flex w-full max-w-5xl flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
 				<div className="grid gap-2">
 					<p className="font-medium text-pink-700 text-sm dark:text-pink-300">
@@ -105,23 +112,18 @@ function HomePage() {
 			>
 				<div className="relative mx-auto w-full max-w-5xl px-6">
 					<HomeMascot
+						accessory={decoration?.accessory}
 						className={cn(
 							"fixed bottom-3 left-6 xl:hidden sm:bottom-6 sm:left-6",
-							isMuzaAssistantOpen
-								? "pointer-events-none"
-								: "pointer-events-auto",
+							mascotPointerEvents,
 						)}
 					/>
 
-					<div
-						className={cn(
-							"absolute right-full bottom-0 hidden pr-3 xl:block",
-							isMuzaAssistantOpen
-								? "pointer-events-none"
-								: "pointer-events-auto",
-						)}
-					>
-						<HomeMascot />
+					<div className="absolute right-full bottom-0 hidden pr-3 xl:block">
+						<HomeMascot
+							accessory={decoration?.accessory}
+							className={mascotPointerEvents}
+						/>
 					</div>
 				</div>
 			</div>
