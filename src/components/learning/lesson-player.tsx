@@ -357,11 +357,6 @@ export function LearningLessonPlayer({
 				)}
 			</div>
 			<LearningStorageNotice language={language} status={storageStatus} />
-			{storageStatus === "saved" && (
-				<p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-					{copy.paused}
-				</p>
-			)}
 		</section>
 	);
 }

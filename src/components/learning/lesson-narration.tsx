@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MuzaMascot } from "@/components/muza-mascot/muza-mascot";
 import type { Language } from "@/i18n/languages";
+import { useSeasonalDecoration } from "@/lib/use-seasonal-decoration";
 import { Button } from "@/ui/button";
 import { cn } from "@/utils/twMerge";
 
@@ -45,6 +46,7 @@ export function LessonNarration({
 	const { t } = useTranslation(undefined, { lng: language });
 	const audioRef = useRef<HTMLAudioElement | null>(null);
 	const [playback, setPlayback] = useState<Playback>();
+	const decoration = useSeasonalDecoration();
 
 	const releaseAudio = useCallback(() => {
 		const audio = audioRef.current;
@@ -96,6 +98,7 @@ export function LessonNarration({
 		>
 			<MuzaMascot
 				state={playback?.status === "playing" ? "speaking" : "idle"}
+				accessory={featured ? decoration?.accessory : undefined}
 				label={t("home.mascotAria")}
 				className={cn("shrink-0", featured ? "size-24 sm:size-36" : "size-9")}
 			/>

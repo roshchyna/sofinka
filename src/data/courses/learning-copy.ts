@@ -55,7 +55,6 @@ const en = {
 	planned: "This lesson is being prepared.",
 	unavailable: "This lesson is not available yet.",
 	newReview: "Start a new practice",
-	paused: "You can leave using “Back to lessons” and continue here later.",
 };
 
 export const learningCopy: Record<Language, typeof en> = {
@@ -114,7 +113,6 @@ export const learningCopy: Record<Language, typeof en> = {
 		planned: "Цей урок ще готується.",
 		unavailable: "Цей урок ще недоступний.",
 		newReview: "Почати нове тренування",
-		paused: "Можна вийти кнопкою «До уроків» і продовжити тут пізніше.",
 	},
 	ru: {
 		nav: "Учиться",
@@ -170,6 +168,5 @@ export const learningCopy: Record<Language, typeof en> = {
 		planned: "Этот урок ещё готовится.",
 		unavailable: "Этот урок ещё недоступен.",
 		newReview: "Начать новую тренировку",
-		paused: "Можно выйти кнопкой «К урокам» и продолжить здесь позже.",
 	},
 };
