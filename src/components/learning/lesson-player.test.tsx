@@ -370,11 +370,30 @@ describe("learning lesson interaction", () => {
 		const card = within(
 			screen.getByRole("group", { name: firstQuestion.question.title }),
 		);
+		const listen = card.getByRole("button", { name: "Listen to the question" });
+		const firstAnswer = card.getAllByRole("radio")[0];
+		const hint = card.getByRole("button", { name: learningCopy.en.hint });
+		const check = card.getByRole("button", { name: "Check" });
+		for (const [before, after] of [
+			[listen, firstAnswer],
+			[firstAnswer, hint],
+			[hint, check],
+		]) {
+			expect(before.compareDocumentPosition(after)).toBe(
+				Node.DOCUMENT_POSITION_FOLLOWING,
+			);
+		}
 		expect(
-			card.getByRole("button", { name: "Listen to the question" }),
-		).toBeDefined();
+			card.queryByRole("button", { name: "Listen to the hint" }),
+		).toBeNull();
 		expect(card.queryByText(learningCopy.en.viewExample)).toBeNull();
-		fireEvent.click(card.getByRole("button", { name: learningCopy.en.hint }));
+		fireEvent.click(hint);
+		expect(card.getByText(firstQuestion.hint)).toBeDefined();
+		expect(
+			within(listen.closest("aside") as HTMLElement).getByRole("button", {
+				name: "Listen to the hint",
+			}),
+		).toBeDefined();
 		const example = card.getByText(learningCopy.en.viewExample);
 		fireEvent.click(example);
 		expect(example.closest("details")?.open).toBe(true);
@@ -422,7 +441,6 @@ describe("learning lesson interaction", () => {
 		});
 		begin();
 		expect(await screen.findByText(learningCopy.en.storageError)).toBeDefined();
-		expect(screen.queryByText(learningCopy.en.paused)).toBeNull();
 		answerCorrectly(
 			getMathCourse("en").publishedLessons[0].exercises[0].question,
 		);

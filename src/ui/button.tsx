@@ -17,8 +17,7 @@ const buttonVariants = cva(
 					"bg-zinc-100 text-zinc-950 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700",
 				outline:
 					"border border-zinc-200 bg-white text-zinc-950 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800",
-				ghost:
-					"text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-300",
+				ghost: "text-zinc-600  dark:text-zinc-300",
 			},
 
 			size: {

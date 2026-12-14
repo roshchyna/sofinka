@@ -32,7 +32,7 @@ const en = {
 	exampleDiagram: "3 groups of 10 and 4 single blocks",
 	next: "Next",
 	finish: "Finish",
-	hint: "Show a hint",
+	hint: "Hint",
 	explanation: "How it works",
 	correct: "You found it!",
 	incorrect: "Let's work through it together",
@@ -55,7 +55,6 @@ const en = {
 	planned: "This lesson is being prepared.",
 	unavailable: "This lesson is not available yet.",
 	newReview: "Start a new practice",
-	paused: "You can leave using “Back to lessons” and continue here later.",
 };
 
 export const learningCopy: Record<Language, typeof en> = {
@@ -92,7 +91,7 @@ export const learningCopy: Record<Language, typeof en> = {
 		exampleDiagram: "3 групи по 10 і 4 окремі квадратики",
 		next: "Далі",
 		finish: "Завершити",
-		hint: "Показати підказку",
+		hint: "Підказка",
 		explanation: "Як це працює",
 		correct: "Вийшло!",
 		incorrect: "Розберімо разом",
@@ -114,7 +113,6 @@ export const learningCopy: Record<Language, typeof en> = {
 		planned: "Цей урок ще готується.",
 		unavailable: "Цей урок ще недоступний.",
 		newReview: "Почати нове тренування",
-		paused: "Можна вийти кнопкою «До уроків» і продовжити тут пізніше.",
 	},
 	ru: {
 		nav: "Учиться",
@@ -148,7 +146,7 @@ export const learningCopy: Record<Language, typeof en> = {
 		exampleDiagram: "3 группы по 10 и 4 отдельных квадратика",
 		next: "Дальше",
 		finish: "Завершить",
-		hint: "Показать подсказку",
+		hint: "Подсказка",
 		explanation: "Как это работает",
 		correct: "Получилось!",
 		incorrect: "Разберём вместе",
@@ -170,6 +168,5 @@ export const learningCopy: Record<Language, typeof en> = {
 		planned: "Этот урок ещё готовится.",
 		unavailable: "Этот урок ещё недоступен.",
 		newReview: "Начать новую тренировку",
-		paused: "Можно выйти кнопкой «К урокам» и продолжить здесь позже.",
 	},
 };

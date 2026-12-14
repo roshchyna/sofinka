@@ -62,6 +62,7 @@ export function QuestionCardShell({
 						{question.description}
 					</CardDescription>
 				)}
+				{lessonLayout?.narration}
 			</CardHeader>
 
 			<CardContent>{children}</CardContent>
@@ -96,23 +97,17 @@ export function QuestionCardShell({
 						</Button>
 					)
 				) : (
-					<div
-						className={cn(
-							"flex",
-							lessonLayout?.narration && "items-center justify-between gap-3",
-						)}
+					<Button
+						className={
+							lessonLayout?.narration
+								? "w-auto self-start"
+								: cn("w-full sm:w-auto", lessonLayout && "sm:self-start")
+						}
+						disabled={!canSubmit}
+						onClick={onSubmit}
 					>
-						<Button
-							className={
-								lessonLayout?.narration ? "shrink-0" : "w-full sm:w-auto"
-							}
-							disabled={!canSubmit}
-							onClick={onSubmit}
-						>
-							{t("common.check")}
-						</Button>
-						{lessonLayout?.narration}
-					</div>
+						{t("common.check")}
+					</Button>
 				)}
 			</CardFooter>
 		</Card>

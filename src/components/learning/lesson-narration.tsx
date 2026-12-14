@@ -90,44 +90,65 @@ export function LessonNarration({
 		void audio.play().catch(fail);
 	}
 
-	return (
-		<aside
-			className={cn("flex min-w-0 items-center gap-2", featured && "gap-4")}
-		>
-			<MuzaMascot
-				state={playback?.status === "playing" ? "speaking" : "idle"}
-				label={t("home.mascotAria")}
-				className={cn("shrink-0", featured ? "size-24 sm:size-36" : "size-9")}
-			/>
-			<div className="grid min-w-0 gap-2">
-				<div className="flex flex-wrap gap-2">
-					{clips.map(({ id, label }) => {
-						const active = playback?.id === id && playback.status !== "error";
-						return (
-							<Button
-								key={id}
-								variant="outline"
-								className="h-auto min-h-11 justify-start px-3 py-2 text-left whitespace-normal"
-								onClick={() => toggleClip(id)}
-							>
-								{active ? (
-									<Square aria-hidden="true" />
-								) : (
-									<Volume2 aria-hidden="true" />
-								)}
-								{active
-									? t("lessonNarration.stop")
-									: t(`lessonNarration.${label}`)}
-							</Button>
-						);
-					})}
-				</div>
-				{playback?.status === "error" && (
-					<output className="text-sm text-zinc-600 dark:text-zinc-300">
-						{t("lessonNarration.error")}
-					</output>
+	function renderControls(group: readonly NarrationClip[], showMascot = true) {
+		if (!showMascot && group.length === 0) {
+			return null;
+		}
+
+		return (
+			<aside
+				className={cn("flex min-w-0 items-center gap-2", featured && "gap-4")}
+			>
+				{showMascot && (
+					<MuzaMascot
+						state={playback?.status === "playing" ? "speaking" : "idle"}
+						label={t("home.mascotAria")}
+						className={cn(
+							"shrink-0",
+							featured ? "size-24 sm:size-36" : "size-9",
+						)}
+					/>
 				)}
-			</div>
-		</aside>
-	);
+				<div className="grid min-w-0 gap-2">
+					<div className="flex flex-wrap gap-2">
+						{group.map(({ id, label }) => {
+							const active = playback?.id === id && playback.status !== "error";
+							const action = active
+								? t("lessonNarration.stop")
+								: t(`lessonNarration.${label}`);
+							return (
+								<Button
+									key={id}
+									variant="ghost"
+									className="h-auto min-h-11 justify-start px-3 py-2 text-left whitespace-normal"
+									aria-label={action}
+									onClick={() => toggleClip(id)}
+								>
+									{active ? (
+										<Square aria-hidden="true" />
+									) : (
+										<Volume2
+											aria-hidden="true"
+											className={"text-sky-700 dark:text-sky-300"}
+										/>
+									)}
+									{!active && label === "question"
+										? t("lessonNarration.listen")
+										: action}
+								</Button>
+							);
+						})}
+					</div>
+					{playback?.status === "error" &&
+						group.some(({ id }) => id === playback.id) && (
+							<output className="text-sm text-zinc-600 dark:text-zinc-300">
+								{t("lessonNarration.error")}
+							</output>
+						)}
+				</div>
+			</aside>
+		);
+	}
+
+	return renderControls(clips);
 }
