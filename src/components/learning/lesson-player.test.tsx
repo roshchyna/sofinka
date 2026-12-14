@@ -46,6 +46,7 @@ beforeEach(() => {
 afterEach(() => {
 	cleanup();
 	vi.restoreAllMocks();
+	vi.useRealTimers();
 });
 
 function TestCourseOverview() {
@@ -233,6 +234,7 @@ describe("learning lesson interaction", () => {
 		"ua",
 		"ru",
 	] as const)("finishes the six-question lesson and offers review in %s", async (language) => {
+		vi.setSystemTime(new Date(2027, 0, 7, 12));
 		const played: HTMLMediaElement[] = [];
 		vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (
 			this: HTMLMediaElement,
@@ -243,6 +245,9 @@ describe("learning lesson interaction", () => {
 		vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
 		await renderLesson(language);
+		expect(
+			document.querySelector("[data-accessory='santa-hat']"),
+		).not.toBeNull();
 		const t = i18n.getFixedT(language);
 		const copy = learningCopy[language];
 		const playClip = (label: string, id: string) => {
@@ -252,6 +257,7 @@ describe("learning lesson interaction", () => {
 			);
 		};
 		begin(language);
+		expect(document.querySelector("[data-accessory]")).toBeNull();
 		const lesson = getMathCourse(language).publishedLessons[0];
 		const prefixes = [
 			"split_34",
@@ -278,6 +284,9 @@ describe("learning lesson interaction", () => {
 		expect(
 			await screen.findByRole("heading", { name: copy.summary }),
 		).toBeDefined();
+		expect(
+			document.querySelector("[data-accessory='santa-hat']"),
+		).not.toBeNull();
 		expect(screen.getByText("6 / 6")).toBeDefined();
 		expect(screen.getByText("0 / 6")).toBeDefined();
 		playClip(t("lessonNarration.listen"), "lesson_final");

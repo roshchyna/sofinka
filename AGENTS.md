@@ -94,12 +94,25 @@ pnpm test:coverage            # Coverage; HTML report at coverage/index.html
 - Put shared server logic in `server/`; update the matching `.d.mts` when changing a `.mjs` module's interface.
 - Question generation responses go through `parseModelJson` and `normalizeGeneratedResponse`; do not pass raw model output to question cards.
 
+## JavaScript and TypeScript style
+
+Always use curly braces for `if` and `else` bodies, even when the body
+contains a single statement. Put the statement on its own indented line
+and the closing brace on a separate line. This includes early returns.
+
+```ts
+if (event.pointerType === "touch") {
+  return;
+}
+```
+
 ## Styling and accessibility
 
 - Use Tailwind utilities, existing color/spacing scales, and `cn` from `src/utils/twMerge.ts`.
 - There is no shared design-token file yet. Shared button variants are in `src/ui/button.tsx`; question palettes are in `question-theme.ts`.
 - Extend existing primitive variants rather than duplicating Button/Card or introducing unrelated palettes.
 - Muza uses `MuzaMascot` with explicit `state` props. Keep chat `writing` separate from audio `speaking`; the latter only animates the mouth and does not generate speech. Respect reduced motion in mascot animations.
+- Seasonal decorations in `src/lib/use-seasonal-decoration.ts` use the visitor's local date after hydration. Muza wears the witch hat October 25–31 and the Santa hat December 15–January 7 on the home page and on featured lesson narration. The home page also shows a pumpkin October 25–31 and static snowflakes December 15–January 31.
 - `LessonNarration` plays fixed clips from `public/audio/grade-3/<lesson-id>/<language>/<clip-id>.mp3`. The warm-up has main lesson clips in `en`, `ua`, and `ru`, and review exercise clips in `en` and `ru`. Follow-up lessons have English and Russian narration for both current and saved version 1 sessions, including review exercises. Keep version-specific clips paired with the lesson version.
 - Do not add static inline styles or arbitrary hex colors/pixel spacing to new UI; use utilities and shared variants.
   Inline styles for computed values, such as background image URLs, are already used and are acceptable.

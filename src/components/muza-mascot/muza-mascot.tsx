@@ -15,10 +15,13 @@ export type MuzaMascotState =
 	| "sleeping"
 	| "purring";
 
+export type MuzaAccessory = "santa-hat" | "witch-hat";
+
 interface MuzaMascotProps {
 	state?: MuzaMascotState;
 	className?: string;
 	label?: string;
+	accessory?: MuzaAccessory;
 	/** Enables a keyboard-accessible greeting and pointer tracking. */
 	interactive?: boolean;
 }
@@ -28,6 +31,7 @@ export const MuzaMascot = memo(function MuzaMascot({
 	state = "idle",
 	className,
 	label = "Muza",
+	accessory,
 	interactive = false,
 }: MuzaMascotProps) {
 	const [isGreeting, setIsGreeting] = useState(false);
@@ -101,6 +105,56 @@ export const MuzaMascot = memo(function MuzaMascot({
 						d="M39 133C68 136 79 127 94 118C105 111 112 102 119 89C127 116 142 131 161 144C174 153 190 156 205 153L216 160L201 161L211 168C180 176 151 174 122 174C86 175 55 177 28 166L41 161L27 158L39 151Z"
 						className="fill-zinc-100"
 					/>
+					{accessory === "santa-hat" && (
+						<g data-accessory="santa-hat" transform="translate(-22 -20)">
+							<path
+								d="M96 48C109 23 125 5 149 3C176 0 199 12 220 33L211 44C200 36 188 31 176 30C185 38 191 45 194 54Z"
+								className="fill-red-600 stroke-red-800"
+								strokeWidth="2"
+								strokeLinejoin="round"
+							/>
+							<path
+								d="M151 10C168 13 184 21 194 29L211 44C199 36 187 31 176 30L194 54L177 52C171 34 163 21 151 10Z"
+								className="fill-red-800/50"
+							/>
+							<path
+								d="M93 45C124 42 164 44 195 51C201 52 204 58 202 63C200 69 195 71 189 69C161 63 125 60 96 64C90 65 86 61 86 55C86 50 88 47 93 45Z"
+								className="fill-white stroke-zinc-300"
+								strokeWidth="2"
+							/>
+							<circle
+								cx="218"
+								cy="39"
+								r="13"
+								className="fill-white stroke-zinc-300"
+								strokeWidth="2"
+							/>
+						</g>
+					)}
+					{accessory === "witch-hat" && (
+						<g data-accessory="witch-hat" transform="translate(-7 -18)">
+							<path
+								d="M58 49C80 40 116 43 151 47C181 50 202 56 202 62C202 69 184 72 159 67C126 61 94 62 71 61C55 60 48 54 58 49Z"
+								className="fill-violet-500 stroke-violet-950"
+								strokeWidth="2"
+							/>
+							<path
+								d="M83 50C94 42 101 29 107 12C114 -7 134 -14 155 -11C167 -10 175 -5 181 1C166 -4 154 0 149 8C143 17 154 33 170 54C146 59 113 55 83 50Z"
+								className="fill-violet-700 stroke-violet-950"
+								strokeWidth="2"
+								strokeLinejoin="round"
+							/>
+							<path
+								d="M91 42C113 46 143 49 163 45L170 54C146 59 113 55 83 50Z"
+								className="fill-violet-950"
+							/>
+							<path
+								d="M130 29L133 36H141L135 41L137 49L130 44L123 49L125 41L119 36H127Z"
+								className="fill-amber-300 stroke-amber-500"
+								strokeLinejoin="round"
+							/>
+						</g>
+					)}
 					<g className="muza-eyes">
 						<ellipse
 							cx="87"
