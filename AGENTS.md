@@ -119,7 +119,7 @@ if (event.pointerType === "touch") {
 - Check light and dark themes; the `dark` variant is defined in `src/styles.css`.
 - Backgrounds are selected randomly before paint. Reuse the shared layer; do not add route-specific background images or persist background selection.
 - Lesson pages use a solid background set in `src/common/application-shell.tsx`.
-- Keep lesson narration compact on exercise steps, with a larger Muza on the introduction and summary.
+- Place compact Muza question narration by the exercise prompt and hint narration by the revealed hint. Keep Muza larger on the introduction and summary.
 - Preserve label/htmlFor associations, fieldset/legend grouping, keyboard interaction, and ARIA states in interactive components.
 - Button defaults to `type="button"`; specify `type="submit"` for form submission.
 

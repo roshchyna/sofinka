@@ -51,7 +51,9 @@ export function LessonNarration({
 	const releaseAudio = useCallback(() => {
 		const audio = audioRef.current;
 		audioRef.current = null;
-		if (!audio) return;
+		if (!audio) {
+			return;
+		}
 		audio.pause();
 		audio.removeAttribute("src");
 		audio.load();
@@ -70,15 +72,21 @@ export function LessonNarration({
 		const audio = new Audio();
 		audioRef.current = audio;
 		const update = (status: Playback["status"]) => {
-			if (audioRef.current === audio) setPlayback({ id, status });
+			if (audioRef.current === audio) {
+				setPlayback({ id, status });
+			}
 		};
 		const finish = () => {
-			if (audioRef.current !== audio) return;
+			if (audioRef.current !== audio) {
+				return;
+			}
 			releaseAudio();
 			setPlayback(undefined);
 		};
 		const fail = () => {
-			if (audioRef.current !== audio) return;
+			if (audioRef.current !== audio) {
+				return;
+			}
 			releaseAudio();
 			setPlayback({ id, status: "error" });
 		};
@@ -106,30 +114,38 @@ export function LessonNarration({
 				<div className="flex flex-wrap gap-2">
 					{clips.map(({ id, label }) => {
 						const active = playback?.id === id && playback.status !== "error";
+						const action = active
+							? t("lessonNarration.stop")
+							: t(`lessonNarration.${label}`);
 						return (
 							<Button
 								key={id}
-								variant="outline"
+								variant="ghost"
 								className="h-auto min-h-11 justify-start px-3 py-2 text-left whitespace-normal"
+								aria-label={action}
 								onClick={() => toggleClip(id)}
 							>
 								{active ? (
 									<Square aria-hidden="true" />
 								) : (
-									<Volume2 aria-hidden="true" />
+									<Volume2
+										aria-hidden="true"
+										className="text-sky-700 dark:text-sky-300"
+									/>
 								)}
-								{active
-									? t("lessonNarration.stop")
-									: t(`lessonNarration.${label}`)}
+								{!active && label === "question"
+									? t("lessonNarration.listen")
+									: action}
 							</Button>
 						);
 					})}
 				</div>
-				{playback?.status === "error" && (
-					<output className="text-sm text-zinc-600 dark:text-zinc-300">
-						{t("lessonNarration.error")}
-					</output>
-				)}
+				{playback?.status === "error" &&
+					clips.some(({ id }) => id === playback.id) && (
+						<output className="text-sm text-zinc-600 dark:text-zinc-300">
+							{t("lessonNarration.error")}
+						</output>
+					)}
 			</div>
 		</aside>
 	);

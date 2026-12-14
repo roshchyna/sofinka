@@ -111,14 +111,17 @@ function ExerciseStep({
 				help: (
 					<div className="grid gap-2">
 						<Button
-							variant="outline"
-							className="h-auto min-h-11 justify-self-start whitespace-normal"
+							variant="ghost"
+							className="h-auto min-h-11 justify-self-start px-3 whitespace-normal"
 							onClick={onHint}
 							aria-expanded={hinted}
 							aria-controls="learning-hint"
 							disabled={hinted}
 						>
-							<Lightbulb aria-hidden="true" />
+							<Lightbulb
+								aria-hidden="true"
+								className="text-amber-700 dark:text-amber-300"
+							/>
 							{copy.hint}
 						</Button>
 						<div id="learning-hint" hidden={!hinted}>
@@ -128,7 +131,7 @@ function ExerciseStep({
 										{exercise.hint}
 									</output>
 									<details>
-										<summary className="min-h-11 cursor-pointer py-2 font-medium underline-offset-4 hover:underline">
+										<summary className="min-h-11 cursor-pointer py-2 underline-offset-4 hover:underline">
 											{copy.viewExample}
 										</summary>
 										<p className="mb-3 text-sm text-zinc-500 dark:text-zinc-400">
@@ -243,9 +246,10 @@ export function LearningLessonPlayer({
 			});
 		}
 	}
+	const narrationKey = `${lesson.id}:${lesson.version}:${language}:${mode}:${status ?? ""}:${currentStepId ?? "intro"}:${attemptId ?? ""}`;
 	const narration = clips && (
 		<LessonNarration
-			key={`${lesson.id}:${lesson.version}:${language}:${mode}:${status ?? ""}:${currentStepId ?? "intro"}:${attemptId ?? ""}`}
+			key={narrationKey}
 			language={language}
 			lessonId={lesson.id}
 			clips={clips}
@@ -255,13 +259,35 @@ export function LearningLessonPlayer({
 	const nextAction = session && (
 		<Button
 			className="sm:min-w-44 sm:self-end"
-			size="2xl"
 			onClick={() => dispatch({ type: "next", key, now: Date.now() })}
 		>
 			{stepIndex === session.stepIds.length - 1 ? copy.finish : copy.next}
 			<ArrowRight aria-hidden="true" />
 		</Button>
 	);
+	const renderExercise = () => {
+		if (!exercise) {
+			return null;
+		}
+
+		return (
+			<ExerciseStep
+				key={exercise.id}
+				exercise={exercise}
+				lesson={lesson}
+				language={language}
+				attempt={attempt}
+				hinted={hinted}
+				narration={narration}
+				nextAction={nextAction}
+				onHint={() => dispatch({ type: "hint", key })}
+				onAnswer={(result) =>
+					dispatch({ type: "answer", key, result, now: Date.now() })
+				}
+			/>
+		);
+	};
+
 	return (
 		<section
 			className="mx-auto grid w-full max-w-2xl gap-5 pb-6"
@@ -331,20 +357,7 @@ export function LearningLessonPlayer({
 							/>
 						</header>
 						{exercise ? (
-							<ExerciseStep
-								key={exercise.id}
-								exercise={exercise}
-								lesson={lesson}
-								language={language}
-								attempt={attempt}
-								hinted={hinted}
-								narration={narration}
-								nextAction={nextAction}
-								onHint={() => dispatch({ type: "hint", key })}
-								onAnswer={(result) =>
-									dispatch({ type: "answer", key, result, now: Date.now() })
-								}
-							/>
+							renderExercise()
 						) : (
 							<WorkedExample
 								lesson={lesson}
